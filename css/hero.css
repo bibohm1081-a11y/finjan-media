@@ -4,3 +4,11 @@
 body[data-page="index"] main#content.wrap { width: 100%; max-width: none; }
 body[data-page="index"] #editorial-hero { width: 100%; max-width: none; border-radius: 0; }
 body[data-page="index"] main#content > .placeholder { width: min(1200px, 92%); margin-inline: auto; }
+
+/* V1.6 — centered scene dots, no visible timer or navigation arrows. */
+.eh-controls{justify-content:center;padding:12px 18px 16px}
+.eh-progress{flex:none;justify-content:center;align-items:center;gap:12px}
+.eh-controls .eh-progress button{flex:none;width:10px;height:10px;border-radius:50%;background:#ffffff66;border:1px solid #ffffff90;padding:0;transition:background .2s,transform .2s}
+.eh-controls .eh-progress button[aria-current=true]{background:#e1bd90;border-color:#e1bd90;transform:scale(1.2)}
+.eh-controls .eh-progress button::after{inset:-8px -5px}
+.eh-controls .eh-progress button:focus-visible{outline:2px solid white;outline-offset:4px}
