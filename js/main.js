@@ -11,6 +11,32 @@ applyTheme();
 // Editorial content source: populate with verified content records later.
 // Records: {title, type, url, thumbnail, featuredInSearch}. No fake content.
 const contentCatalog=[];
+// Editorial data: replace with the future authenticated CMS feed.
+const newsSettings = {
+ breaking: {enabled:true, speed:50, items:[]},
+ updates: {enabled:true, speed:30, items:[]}
+};
+function mountNews(host){
+ const ticker=document.createElement('div'); ticker.className='news-tickers';
+ const configs=[['breaking','عاجل','لا توجد أخبار عاجلة حاليًا'],['updates','آخر المستجدات','لا توجد مستجدات حاليًا']];
+ const observers=[];
+ for(const [key,label,empty] of configs){
+  const config=newsSettings[key]; if(!config.enabled)continue;
+  const bar=document.createElement('section');bar.className='news-bar '+key;bar.setAttribute('aria-label',label);
+  const tag=document.createElement('strong');tag.className='news-label';tag.textContent=label;
+  if(key==='breaking')tag.insertAdjacentHTML('beforeend','<svg class="news-pulse" viewBox="0 0 36 22" width="30" height="20" aria-hidden="true"><path d="M1 12H8L12 4L17 19L22 8L26 12H35" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  const viewport=document.createElement('div');viewport.className='news-viewport';
+  const track=document.createElement('div');track.className='news-track';
+  const group=document.createElement('div');group.className='news-group';
+  const items=config.items.length?config.items:[{title:empty}];
+  function populate(){group.replaceChildren();const count=Math.max(1,Math.ceil(viewport.clientWidth/Math.max(1,items.reduce((n,x)=>n+x.title.length*8+40,0)))+1);for(let i=0;i<count;i++)for(const item of items){const entry=document.createElement('span');entry.className='news-item';const first=document.createElement('b');const chars=Array.from(item.title);first.textContent=chars.shift()||'';entry.append(first,document.createTextNode(chars.join('')));const sep=document.createElement('span');sep.className='news-separator';sep.textContent='◆';sep.setAttribute('aria-hidden','true');group.append(entry,sep)}track.replaceChildren(group);const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');track.append(clone);track.style.setProperty('--duration',Math.max(1,group.getBoundingClientRect().width/config.speed)+'s')}
+  track.append(group);viewport.append(track);bar.append(tag,viewport);ticker.append(bar);observers.push({viewport,populate});
+ }
+ host.append(ticker);host.style.setProperty('--ticker-space',(ticker.children.length===2?66:ticker.children.length===1?34:0)+'px');
+ for(const {viewport,populate} of observers){populate();if('ResizeObserver' in window)new ResizeObserver(populate).observe(viewport);else window.addEventListener('resize',populate);}
+ let timer;function update(moving){const away=window.scrollY>8;host.classList.toggle('news-away',away);host.classList.toggle('header-moving',moving&&away);ticker.inert=away;ticker.setAttribute('aria-hidden',String(away));}
+ update(false);window.addEventListener('scroll',()=>{update(true);clearTimeout(timer);timer=setTimeout(()=>update(false),180)},{passive:true});window.addEventListener('pageshow',()=>update(false));
+}
 const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').trim();
 function readProfile(){try{return JSON.parse(localStorage.getItem('finjan-local-profile')||'{}')||{}}catch{return {}}}
 class SiteHeader extends HTMLElement{
@@ -18,7 +44,7 @@ class SiteHeader extends HTMLElement{
  this.innerHTML=`<header class="header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="فنجان قهوة — الرئيسية"><img src="assets/images/logo-dark.webp" alt="فنجان قهوة — محمد أبوغزالة"></a><nav id="navigation" aria-label="القائمة الرئيسية">${nav}</nav><div class="header-tools"><button class="tool search-toggle" type="button" aria-label="البحث" aria-controls="search-panel" aria-expanded="false">${icon('search')}<span>البحث</span></button><button class="tool theme-toggle" type="button"></button><button class="tool profile-toggle" type="button" aria-label="الملف الشخصي" aria-controls="profile-panel" aria-expanded="false">${icon('user')}</button><button class="tool menu" type="button" aria-label="القائمة" aria-controls="navigation" aria-expanded="false">${icon('menu')}</button></div>
  <section id="search-panel" class="panel" aria-label="البحث" inert><div class="panel-head"><h2>البحث</h2><button type="button" class="close-panel" aria-label="إغلاق">${icon('close')}</button></div><form class="search-form" role="search"><div class="search-field"><input type="search" aria-label="ابحث في الموقع" placeholder="ابحث عن فيديو أو مقال..." autocomplete="off"><button type="submit" aria-label="تنفيذ البحث">${icon('search')}</button></div><button type="button" class="voice" aria-label="البحث الصوتي" title="البحث الصوتي">${icon('mic')}</button></form><p class="panel-note voice-status" role="status"></p><p class="panel-note search-status" role="status"></p><div class="result-list"></div></section>
  <section id="profile-panel" class="panel" aria-label="الملف الشخصي" inert><div class="panel-head"><h2>الملف الشخصي</h2><button type="button" class="close-panel" aria-label="إغلاق">${icon('close')}</button></div><div class="profile-summary"><div class="avatar">${icon('user')}</div><div><strong class="profile-name">زائر</strong><div class="panel-note">ملف محلي تجريبي · غير مرتبط بحساب</div></div></div><form class="profile-form"><label>الاسم<input name="name" maxlength="80" autocomplete="name"></label><label>صورة الملف الشخصي<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label><label>نبذة عنك<textarea name="bio" rows="2" maxlength="300"></textarea></label><button class="save" type="submit">حفظ على هذا الجهاز</button><p class="panel-note profile-status" role="status"></p></form></section></div></header>`;
- applyTheme();const q=s=>this.querySelector(s), search=q('.search-toggle'),profile=q('.profile-toggle'), menu=q('.menu'), navigation=q('nav'), panels=[q('#search-panel'),q('#profile-panel')], triggers=[search,profile];
+ mountNews(this);applyTheme();const q=s=>this.querySelector(s), search=q('.search-toggle'),profile=q('.profile-toggle'), menu=q('.menu'), navigation=q('nav'), panels=[q('#search-panel'),q('#profile-panel')], triggers=[search,profile];
  let active=-1, recognition=null;const close=(focus=false)=>{const last=active;panels.forEach((p,i)=>{p.classList.remove('open');p.inert=true;triggers[i].setAttribute('aria-expanded','false')});active=-1;if(recognition){recognition.abort();recognition=null}if(focus&&last>=0)triggers[last].focus()};
  const toggle=i=>{if(active===i){close(true);return}close();navigation.classList.remove('open');menu.setAttribute('aria-expanded','false');active=i;panels[i].inert=false;panels[i].classList.add('open');triggers[i].setAttribute('aria-expanded','true');if(i===0){q('input[type=search]').focus();render('')}else q('#profile-panel .close-panel').focus()};
  triggers.forEach((b,i)=>b.addEventListener('click',()=>toggle(i)));this.querySelectorAll('.close-panel').forEach(b=>b.addEventListener('click',()=>close(true)));q('.theme-toggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('finjan-theme',theme)}catch{}applyTheme()});menu.addEventListener('click',()=>{close();const open=!navigation.classList.contains('open');navigation.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))});navigation.addEventListener('click',()=>{navigation.classList.remove('open');menu.setAttribute('aria-expanded','false')});
