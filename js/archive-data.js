@@ -1,0 +1,2 @@
+// Editorial slot: replace this object to publish a single archive video; set null to hide the section.
+window.FINJAN_ARCHIVE = {title:'حكاية تستحق المشاهدة من جديد',titleEn:'A story worth revisiting',description:'فيديو مختار من أرشيف المنصة.',descriptionEn:'A selection from the platform archive.',category:'من الأرشيف',categoryEn:'From the archive',image:'assets/images/hero-editorial.svg',href:'',previewUrl:'',sample:true,showLogo:true};
