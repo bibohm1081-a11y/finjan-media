@@ -12,3 +12,6 @@ body[data-page="index"] main#content > .placeholder { width: min(1200px, 92%); m
 .eh-controls .eh-progress button[aria-current=true]{background:#e1bd90;border-color:#e1bd90;transform:scale(1.2)}
 .eh-controls .eh-progress button::after{inset:-8px -5px}
 .eh-controls .eh-progress button:focus-visible{outline:2px solid white;outline-offset:4px}
+
+/* V1.7: the hero starts directly below the news ticker reserve. */
+body[data-page="index"] main#content.wrap{padding-block-start:0}
