@@ -15,3 +15,7 @@ body[data-page="index"] main#content > .placeholder { width: min(1200px, 92%); m
 
 /* V1.7: the hero starts directly below the news ticker reserve. */
 body[data-page="index"] main#content.wrap{padding-block-start:0}
+/* V1.9 — connected visual rhythm */
+body[data-page=index] #editorial-hero{margin-bottom:0;box-shadow:none}
+html[dir=ltr] .eh-copy{text-align:left}html[dir=ltr] .eh-scene:not(.eh-short)::after{background:linear-gradient(270deg,#101923 0%,#101923f5 28%,#101923a0 47%,transparent 75%)}
+@media(max-width:700px){html[dir=ltr] .eh-scene:not(.eh-short)::after{display:none}}

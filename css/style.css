@@ -39,3 +39,12 @@ site-header.header-moving .header{background-color:rgba(16,25,35,.72);backdrop-f
 @media(max-width:600px){.header-tools .search-toggle{width:88px;padding-inline:8px;gap:4px}.header-tools .profile-toggle{width:36px;height:36px}}
 @media(max-width:390px){.header-tools .search-toggle{width:72px;padding-inline:6px;font-size:12px}.header-tools .search-toggle svg{width:16px;height:16px}.header-tools .profile-toggle{width:32px;height:32px}.header-tools .tool:not(.search-toggle):not(.profile-toggle){width:30px}.brand img{width:90px}}
 @media(max-width:300px){.header-tools .search-toggle{width:34px;justify-content:center}.header-tools .search-toggle span{display:none}}
+/* V1.9 — default dark, grouped utility controls, continuous editorial page */
+.header-tools{gap:9px;white-space:nowrap}.header-tools .language-toggle{font-weight:700;font-size:13px;width:34px;border-radius:6px}.tools-divider{width:1px;height:24px;background:#ffffff25;flex:none}.header-tools .search-toggle{direction:inherit;width:clamp(90px,9vw,145px)}
+@media(min-width:1251px){.header-inner{grid-template-columns:minmax(150px,1fr) auto minmax(300px,1fr);gap:14px}}
+@media(min-width:1101px) and (max-width:1250px){.header-inner{grid-template-columns:135px minmax(0,1fr) auto;gap:8px}.header nav{gap:8px}.header nav a{font-size:13px}.header-tools{gap:5px}.brand img{width:135px}}
+@media(max-width:1100px){.header-inner{grid-template-columns:1fr auto}.header-tools{gap:5px}.header-tools .search-toggle{width:90px}.header-tools .language-toggle{width:30px}}
+@media(max-width:480px){.header-inner{width:98%;gap:3px}.brand img{width:95px}.header-tools{gap:2px}.header-tools .tool{width:30px;height:34px}.header-tools .profile-toggle{width:34px;height:34px}.header-tools .search-toggle{width:68px;padding-inline:6px;font-size:12px}.header-tools .language-toggle{width:25px}.tools-divider{display:none}.header-tools svg{width:18px;height:18px}}
+@media(max-width:340px){.header-tools .search-toggle{width:30px;justify-content:center;padding:0}.header-tools .search-toggle span{display:none}.brand img{width:82px}}
+html[dir=ltr] .panel{left:auto;right:0}html[dir=ltr] .news-group{direction:ltr}html[dir=ltr] .news-item{direction:ltr}
+body[data-page=index] #latest-articles{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:24px 0;margin:0 auto 24px;min-height:0}body[data-page=index] #latest-articles .tag{display:none}body[data-page=index] #latest-articles h2{border-inline-start:4px solid var(--bronze);padding-inline-start:12px;font-size:clamp(22px,3vw,30px)}
