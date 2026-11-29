@@ -4,7 +4,8 @@ const translations = {"الرئيسية": "Home", "الفيديوهات": "Video
 const tr = text=>lang==='en'?(translations[text]||text):text;
 window.finjanTr=tr;window.finjanLang=lang;
 function translateUI(root){if(lang!=='en')return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(n.parentElement?.closest('script,style,textarea,[data-user-text]'))continue;const t=n.nodeValue.trim();if(translations[t])n.nodeValue=n.nodeValue.replace(t,translations[t]);else if(t==='جميع الفيديوهات ←')n.nodeValue='All videos →';}if(root.querySelectorAll)for(const e of root.querySelectorAll('[aria-label],[placeholder],[title],[alt]'))for(const a of ['aria-label','placeholder','title','alt'])if(e.hasAttribute(a))e.setAttribute(a,tr(e.getAttribute(a)));}
-const pages = [['index','الرئيسية'],['videos','الفيديوهات'],['shorts','Shorts'],['articles','المقالات'],['live','البث المباشر'],['about','عن محمد'],['contact','التواصل']];
+Object.assign(translations,{"ما لا نراه":"Beyond the Headlines","شاركنا رأيك":"Share your opinion"});
+const pages = [['index','الرئيسية'],['videos','الفيديوهات'],['shorts','Shorts'],['articles','المقالات'],['beyond','ما لا نراه'],['live','البث المباشر'],['about','عن محمد'],['contact','التواصل']];
 const current=document.body.dataset.page;
 const icons={search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',moon:'<path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>'};
 Object.assign(icons,{close:'<path d="m6 6 12 12M18 6 6 18"/>',mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/>'});

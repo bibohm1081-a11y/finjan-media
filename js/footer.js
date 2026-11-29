@@ -6,7 +6,7 @@
   const lang = en ? 'en' : 'ar';
   const host = document.querySelector('site-footer');
   if (!host || !data) return;
-  const paths = [['index','الرئيسية','Home'],['videos','الفيديوهات','Videos'],['shorts','Shorts','Shorts'],['articles','المقالات','Articles'],['live','البث المباشر','Live'],['about','عن محمد','About Mohamed'],['contact','التواصل','Contact']];
+  const paths = [['index','الرئيسية','Home'],['videos','الفيديوهات','Videos'],['shorts','Shorts','Shorts'],['articles','المقالات','Articles'],['beyond','ما لا نراه','Beyond the Headlines'],['live','البث المباشر','Live'],['about','عن محمد','About Mohamed'],['contact','التواصل','Contact'],['opinion','شاركنا رأيك','Share your opinion']];
   const icons = {
     youtube:'<rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/>',
     facebook:'<path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3h-3c-3 0-5 2-5 5v2H7v3h3v8"/>',
