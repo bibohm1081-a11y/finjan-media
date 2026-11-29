@@ -1,0 +1,1 @@
+Upload all files in this ZIP to finjan-media, preserving paths. YouTube is configured; Facebook, Instagram, TikTok remain blank pending confirmed URLs. Opinion submission remains local only and explicitly says it is not sent. No npm.
