@@ -1,7 +1,7 @@
 /* V2.5 — shared editorial rhythm */
 :root{--editorial-raised:#f1f4f6;--editorial-edge:#e0e6eb;--section-space:clamp(22px,3vw,38px)}
 :root[data-theme=dark]{--editorial-raised:#172533;--editorial-edge:#263746}
-site-header .header,.finjan-footer{background-color:#0d151e}site-header.header-moving .header{background-color:rgba(13,21,30,.72)}
+site-header .header{background-color:#0d151e}site-header.header-moving .header{background-color:rgba(13,21,30,.72)}
 site-header .header nav a{font-size:18px;font-weight:600}site-header .header-tools .tool{height:40px}site-header .header-tools .search-toggle{width:120px;border-radius:24px}site-header .header-tools .profile-toggle{width:40px;height:40px}site-header .header-tools{gap:8px}
 @media(min-width:1451px){site-header .header-inner{width:min(1600px,96%);grid-template-columns: minmax(140px,1fr) auto minmax(300px,1fr);gap:12px}site-header .header nav{gap:clamp(10px,1vw,18px)}}
 @media(min-width:1101px) and (max-width:1450px){site-header .header-inner{grid-template-columns:1fr auto;gap:8px;min-height:82px}site-header .header-tools .menu{display:grid}site-header .header nav{display:none;grid-row:2;grid-column:1/-1;flex-direction:column;align-items:stretch;gap:3px;padding:8px 0}site-header .header nav.open{display:flex}site-header .header nav a{align-self:center}site-header .brand img{width:150px}}
@@ -38,3 +38,7 @@ site-header .header nav a[aria-current=page]::before{content:'';position:absolut
 /* V2.9: moderate typography, tools remain secondary. */
 @media(min-width:1200px){site-header .header nav a{font-size:clamp(14px,1.08vw,16px);font-weight:600}html[lang=en] site-header .header nav a{font-size:clamp(12px,.98vw,15px)}site-header .header nav{gap:clamp(7px,.9vw,14px)}site-header .header-tools .search-toggle{font-size:13px}}
 @media(max-width:1199px){site-header .header nav a{font-size:15px;font-weight:600}}
+
+/* V3.1 — continuous page background, without a separate footer panel. */
+.finjan-footer{background:transparent;border-top:0;color:var(--page-ink)}.finjan-footer::before{display:none}.ff-nav a,.ff-social-icon,.ff-rights{color:var(--muted)}.ff-social-icon{border-color:var(--line)}.ff-bottom{border-color:var(--line)}.ff-top,.ff-nav a:is(:hover,:focus-visible,[aria-current=page]),.ff-social-icon:is(a:hover,a:focus-visible){color:var(--accent)}
+body[data-page=index] .eh-preview-note{display:none}

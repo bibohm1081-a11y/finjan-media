@@ -16,7 +16,7 @@
   };
   const svg = key => `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg>`;
   const footer = document.createElement('footer');footer.className='finjan-footer';
-  footer.innerHTML=`<div class="ff-inner"><a class="ff-brand" href="index.html"><img src="assets/images/logo-dark.webp" alt="" width="230"><span class="ff-sr"></span></a><nav class="ff-nav" aria-label="${local('روابط الفوتر','Footer navigation')}"></nav><div class="ff-social" aria-label="${local('منصات التواصل','Social platforms')}"></div><div class="ff-bottom"><small class="ff-rights"></small><button class="ff-top" type="button" aria-label="${local('العودة لأعلى الصفحة','Back to top')}">${svg('up')}<span>${local('إلى الأعلى','Back to top')}</span></button></div></div>`;
+  footer.innerHTML=`<div class="ff-inner"><a class="ff-brand" href="index.html"><img src="${document.documentElement.dataset.theme==='light'?'assets/images/logo-light.webp':'assets/images/logo-dark.webp'}" alt="" width="230"><span class="ff-sr"></span></a><nav class="ff-nav" aria-label="${local('روابط الفوتر','Footer navigation')}"></nav><div class="ff-social" aria-label="${local('منصات التواصل','Social platforms')}"></div><div class="ff-bottom"><small class="ff-rights"></small><button class="ff-top" type="button" aria-label="${local('العودة لأعلى الصفحة','Back to top')}">${svg('up')}<span>${local('إلى الأعلى','Back to top')}</span></button></div></div>`;
   footer.querySelector('.ff-sr').textContent=data.brand[lang];
   for(const [key,ar,eng] of paths){const a=document.createElement('a');a.href=key+'.html';a.textContent=local(ar,eng);if(document.body.dataset.page===key)a.setAttribute('aria-current','page');footer.querySelector('.ff-nav').append(a);}
   const names={youtube:'YouTube',facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok'};
@@ -28,5 +28,5 @@
   }
   footer.querySelector('.ff-rights').textContent=`© ${new Date().getFullYear()} ${data.brand[lang]} · ${data.rights[lang]}`;
   footer.querySelector('.ff-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
-  host.replaceChildren(footer);
+  host.replaceChildren(footer);const logo=footer.querySelector('.ff-brand img');new MutationObserver(()=>{logo.src=document.documentElement.dataset.theme==='light'?'assets/images/logo-light.webp':'assets/images/logo-dark.webp'}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
