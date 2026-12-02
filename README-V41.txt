@@ -1,0 +1,6 @@
+V4.1 — Cinematic Video Hero, montage included
+Requires V4.0 installed. Upload listed paths preserving directories; no other page files are changed. The included assets/video-hero/loop.mp4 is already referenced in js/video-hero-config.js. Poster is extracted from the montage. See SOURCES-V41.txt for provenance and license limitations; confirm outstanding individual sources before publication.
+Montage: 1920x1080, H.264, 25 fps, 14.96 seconds, no audio, approx 3.73 MB. Five source clips with cross dissolves, smooth horizontal/vertical transitions and wraparound dissolve. Actual playback gap depends on browser.
+Renderer uses viewport-triggered playback, hidden-tab pause, reduced-motion and data-saving preferences, and keyboard-accessible motion toggle. No conventional player controls.
+Manager integration: load video-hero-config.js, video-hero.js, video-hero.css, video-hero-manager.js into future authenticated editor and call mountFinjanVideoHeroManager(host). Local preview is not publication. Export settings and upload media/configuration using authorized GitHub access. Previous hero selection data retained.
+Rollback: restore videos.html, js/video-center.js and js/video-center-manager.js from V4.1 backup; new unreferenced assets may be removed.
