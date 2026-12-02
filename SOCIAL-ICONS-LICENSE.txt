@@ -1,0 +1,5 @@
+Icon paths: Font Awesome Free, Fonticons, Inc. (https://fontawesome.com/).
+SVG icons are licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source: https://github.com/FortAwesome/Font-Awesome
+License: https://fontawesome.com/license/free
+Modifications: extracted path data, applied representative brand colors, and used inline SVG with theme-aware monochrome for X, Threads, TikTok and Email. RSS and Email are generic symbols. These are third-party representations of trademarks, not vendor-issued official logo asset packs. Platform names and trademarks belong to their respective owners; no endorsement is implied.
