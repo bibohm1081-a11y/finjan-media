@@ -3,3 +3,8 @@ body[data-page=videos] #content.video-page{width:100%;max-width:none;margin-inli
 /* Center incomplete rows without stretching individual media beyond its intended size. */
 @media(min-width:851px){.vc-root .vc-grid{grid-template-columns:repeat(var(--vc-visible,var(--vc-columns)),minmax(0,calc((100% - (var(--vc-columns) - 1)*var(--vc-gap))/var(--vc-columns))));justify-content:center}}
 @media(max-width:850px){.vc-root .vc-grid:has(> .vc-card:only-child){grid-template-columns:minmax(0,480px);justify-content:center}.vc-root .vc-shorts:has(> .vc-card:only-child){grid-template-columns:minmax(0,220px)}}
+
+/* V4.2.2 — compact page entrance, videos only */
+body[data-page="videos"] main#content::before{content:none;background:none}
+body[data-page="videos"] #video-library.vc-root{padding-block-start:clamp(10px,1.2vw,16px)}
+body[data-page="videos"] #video-library.vc-root > h1.vc-heading{margin-block:0 12px;line-height:1.3}
