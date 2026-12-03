@@ -48,3 +48,10 @@ site-header.header-moving .header{background-color:rgba(16,25,35,.72);backdrop-f
 @media(max-width:340px){.header-tools .search-toggle{width:30px;justify-content:center;padding:0}.header-tools .search-toggle span{display:none}.brand img{width:82px}}
 html[dir=ltr] .panel{left:auto;right:0}html[dir=ltr] .news-group{direction:ltr}html[dir=ltr] .news-item{direction:ltr}
 body[data-page=index] #latest-articles{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:24px 0;margin:0 auto 24px;min-height:0}body[data-page=index] #latest-articles .tag{display:none}body[data-page=index] #latest-articles h2{border-inline-start:4px solid var(--bronze);padding-inline-start:12px;font-size:clamp(22px,3vw,30px)}
+
+/* V4.2.4 — Keep decorative watermarks on the homepage only. */
+body:not([data-page="index"]) main::before,
+body:not([data-page="index"]) .panel::before,
+body:not([data-page="index"]) .finjan-footer::before {
+  background-image: none !important;
+}
