@@ -1,0 +1,1 @@
+window.FINJAN_EPISODE_SETTINGS={width:60,height:450,blur:28,opacity:.24,darkness:.65,gap:28,columns:3,mobileColumns:2,initial:6,step:6,layout:'grid',toggle:true,relatedCount:3,articleMode:'manual',playlistMode:'mixed',share:true,chapters:true,relatedArticles:true,relatedPlaylists:true,zoom:1.04,transition:280};
