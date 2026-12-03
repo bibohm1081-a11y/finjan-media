@@ -1,1 +1,1 @@
-Replace only css/articles-center.css and css/video-center.css. Based on V4.2.1 and V4.0/V4.1. Hard refresh after deployment. No HTML or JS changes. The sample notice remains visible.
+V4.2.3: Restore original watermark by removing only the suppression rule from V4.2.2. All spacing rules retained. Replace the two CSS files. No other changes.
