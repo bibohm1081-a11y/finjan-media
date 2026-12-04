@@ -1,1 +1,1 @@
-Replace beyond.html, js/statements.js, css/statements.css and js/statements-manager.js. Keep existing js/statements-data.js from V4.7. Demo fallback is labeled and not part of archive. Set previewWhenEmpty:false to disable fallback. No changes to homepage.
+V4.7.2 — استبدل beyond.html وcss/statements.css وjs/statements.js، وأضف statement.html. لا تستبدل statements-data.js. الرابط التجريبي statement.html?id=demo&preview=1. لا يوجد نشر آلي.
