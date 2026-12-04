@@ -1,1 +1,4 @@
-V4.5.2: replace index.html and scoped investigative files; keep existing folders. Static bilingual preview remains visible if scripts fail. Preview cards do not link to unpublished files. Set enabled=false with working JS to disable. To remove static preview completely for production, remove its markup and restore hidden. No other homepage section changed. Individual media licenses require verification.
+V4.5.3 — صفحة ما لا نراه المستقلة فقط
+ارفع index.html لإزالة القسم المضاف بالخطأ من الرئيسية، وbeyond.html لتحديث الصفحة المستقلة، وباقي الملفات في مساراتها.
+لا ترفع مجلدًا إضافيًا باسم v453. لا تحذف ملفات الموقع الأخرى.
+المحتوى التجريبي معلّم بوضوح، والروابط غير المتاحة غير قابلة للنقر. مدير التحرير أولي وغير متصل بالنشر العام. راجع SOURCES.txt قبل اعتماد الصور للنشر الدائم.
