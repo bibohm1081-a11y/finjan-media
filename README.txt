@@ -1,1 +1,1 @@
-V4.2.3: Restore original watermark by removing only the suppression rule from V4.2.2. All spacing rules retained. Replace the two CSS files. No other changes.
+Replace beyond.html, js/statements.js, css/statements.css and js/statements-manager.js. Keep existing js/statements-data.js from V4.7. Demo fallback is labeled and not part of archive. Set previewWhenEmpty:false to disable fallback. No changes to homepage.
