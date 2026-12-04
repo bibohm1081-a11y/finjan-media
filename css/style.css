@@ -75,3 +75,14 @@ html[data-theme=light] body[data-page=index] #finjan-archive{background:#F5EDE4}
 html[data-theme=dark] body[data-page=index] .eh-scene:not(.eh-short)::after{background:linear-gradient(90deg,#13100E 0%,#13100Ef5 27%,#183746a0 46%,transparent 78%)}
 html[data-theme=dark][dir=ltr] body[data-page=index] .eh-scene:not(.eh-short)::after{background:linear-gradient(270deg,#13100E 0%,#13100Ef5 27%,#183746a0 46%,transparent 78%)}
 @media(max-width:700px){html[data-theme=dark] body[data-page=index] .eh-scene:not(.eh-short)::after{display:none}}
+
+/* V4.8.3 — Approved A: central golden overhead spotlight. */
+html[data-theme=dark] body{background-color:#13100E;background-image:radial-gradient(ellipse 85% 690px at 50% 0px, #B78A38 0%, #66501F 22%, #292016 55%, #13100E 100%);background-repeat:no-repeat;background-size:100% 850px;}
+html[data-theme=dark] site-header .header{background:radial-gradient(ellipse 55% 260px at 50% -105px,#B78A38 0%,#66501F 35%,#211A13 85%);}
+html[data-theme=dark] site-header.header-moving .header{background:radial-gradient(ellipse 55% 260px at 50% -105px,#B78A38 0%,#66501F 35%,#211A13 85%);}
+html[data-theme=dark] body[data-page=index] #editorial-hero{--hero-bg:#211A13;background-color:transparent;}
+html[data-theme=dark] body[data-page=index] .eh-scene:not(.eh-short)::after{background:linear-gradient(90deg,#211A13 0%,#34271Bf2 27%,#66501F65 46%,transparent 78%);}
+html[data-theme=dark][dir=ltr] body[data-page=index] .eh-scene:not(.eh-short)::after{background:linear-gradient(270deg,#211A13 0%,#34271Bf2 27%,#66501F65 46%,transparent 78%);}
+html[data-theme=light] body{background-color:#FBF9F6;background-image:radial-gradient(ellipse 85% 650px at 50% 0px,#F5D99B 0%,#FAEAC9 30%,#FBF9F6 100%);background-repeat:no-repeat;background-size:100% 780px;}
+html[data-theme=light] site-header .header,html[data-theme=light] site-header.header-moving .header{background:radial-gradient(ellipse 65% 230px at 50% -85px,#F0C773 0%,#FAEAC9 50%,#FFFCF8 100%);}
+@media(max-width:700px){html[data-theme=dark] body{background-image:radial-gradient(ellipse 125% 520px at 50% 0px,#96702F 0%,#51381F 30%,#13100E 100%);background-size:100% 650px;}html[data-theme=dark] body[data-page=index] .eh-scene:not(.eh-short)::after{display:none;}}
