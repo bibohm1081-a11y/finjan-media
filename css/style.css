@@ -55,3 +55,23 @@ body:not([data-page="index"]) .panel::before,
 body:not([data-page="index"]) .finjan-footer::before {
   background-image: none !important;
 }
+
+/* V4.8.2 — Living Coffee × Living Amber & Blue. Color only; layout and ticker timing untouched. */
+:root{--coffee:#13100E;--copper:#A4683A;--petrol:#285D76;--amber:#F2C28E;--ivory:#F0E2CF;--navy:#30251F;--steel:#285D76;--bronze:#A4683A;--silver:#D8C8B7;--page-bg:#FBF9F6;--page-ink:#30251F;--panel-bg:#FFF;--line:#E4D6C8;--muted:#67594F;--soft:#F3EAE0;--accent:#8A4E28}
+:root[data-theme=dark]{--navy:#13100E;--steel:#285D76;--bronze:#C18B5A;--silver:#D8C8B7;--page-bg:#13100E;--page-ink:#F0E2CF;--panel-bg:#211B18;--line:#4B392E;--muted:#C8B9A8;--soft:#2C2521;--accent:#F2C28E;--editorial-raised:#211C19;--editorial-edge:#4B392E}
+html[data-theme=light]{--editorial-raised:#F5EDE4;--editorial-edge:#E4D6C8}
+html[data-theme=dark] site-header .header{background:linear-gradient(115deg,#13100E 25%,#1F2528 65%,#183746);border-bottom-color:#A4683A}
+html[data-theme=dark] site-header.header-moving .header{background:rgba(19,16,14,.88)}
+html[data-theme=light] site-header .header{background:#FFFCF8;color:#30251F;border-bottom-color:#A4683A}
+html[data-theme=light] site-header.header-moving .header{background:rgba(255,252,248,.93)}
+html[data-theme=light] site-header .header nav a,html[data-theme=light] site-header .header-tools .tool{color:#30251F}
+html[data-theme=light] site-header .header nav a:is(:hover,:focus-visible,[aria-current=page]){color:#8A4E28}
+html[data-theme=dark] site-header .header nav a{color:#F0E2CF}
+html site-header .header nav a::after{background:var(--bronze)}
+html[data-theme=dark] .finjan-footer,html[data-theme=dark] .footer{background:#171310;color:#F0E2CF;border-color:#A4683A}
+html[data-theme=light] .finjan-footer,html[data-theme=light] .footer{background:#F4EAE0;color:#30251F;border-color:#A4683A}
+html[data-theme=dark] body[data-page=index] #finjan-archive{background:#211C19}
+html[data-theme=light] body[data-page=index] #finjan-archive{background:#F5EDE4}
+html[data-theme=dark] body[data-page=index] .eh-scene:not(.eh-short)::after{background:linear-gradient(90deg,#13100E 0%,#13100Ef5 27%,#183746a0 46%,transparent 78%)}
+html[data-theme=dark][dir=ltr] body[data-page=index] .eh-scene:not(.eh-short)::after{background:linear-gradient(270deg,#13100E 0%,#13100Ef5 27%,#183746a0 46%,transparent 78%)}
+@media(max-width:700px){html[data-theme=dark] body[data-page=index] .eh-scene:not(.eh-short)::after{display:none}}
