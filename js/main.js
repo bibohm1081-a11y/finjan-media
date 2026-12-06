@@ -65,3 +65,6 @@ class SiteFooter extends HTMLElement{connectedCallback(){this.innerHTML=`<footer
 customElements.define('site-header',SiteHeader);customElements.define('site-footer',SiteFooter);
 
 translateUI(document.body);if(lang==='en'){document.title=tr(pages.find(p=>p[0]===current)?.[1]||'الرئيسية')+' | Finjan Qahwa';}
+
+/* FINJAN AI: independent loader; existing header/search/news code unchanged. */
+(()=>{const base=new URL('./',document.currentScript.src);const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/finjan-ai.css?v=490',base);document.head.append(css);const config=document.createElement('script');config.src=new URL('finjan-ai-config.js?v=490',base);config.onload=config.onerror=()=>{const s=document.createElement('script');s.src=new URL('finjan-ai.js?v=490',base);document.head.append(s)};document.head.append(config)})();
