@@ -88,7 +88,7 @@ export default {
       return json({
         status: "ready",
         assistant: "FINJAN AI",
-        version: "2.2",
+        version: "2.3",
         vision: Boolean(env.VISION_MODEL),
         model: env.GROQ_MODEL,
         database: Boolean(env.DB),
