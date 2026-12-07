@@ -1,1 +1,3 @@
 window.FINJAN_AI_CONFIG={enabled:true,name:'FINJAN AI',arabicName:'اسأل فنجان',tagline:'لأن وراء كل سؤال حكاية.',welcome:'كيف أساعدك اليوم؟',layout:'B',width:420,minWidth:320,maxWidth:620,side:'left',pulse:true,launcherSize:58,copper:'#A4683A',highlight:'#F2C28E',fontSize:15,points:20,renewHours:3,modes:{instant:{enabled:true,cost:1},thinking:{enabled:true,cost:3},deep:{enabled:true,cost:5}},defaultMode:'instant',context:'C',sources:'C',attachments:true,voice:true,history:true,sharing:true,feedback:true,service:'ok'};
+
+Object.assign(window.FINJAN_AI_CONFIG,{endpoint:'https://icy-poetry-e70ffinjan-ai.bibohm1081.workers.dev',siteKey:'0x4AAAAAAGiylIHXYqX9zADK',attachments:false});
