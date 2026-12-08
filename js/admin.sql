@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS ai_admin_settings (id INTEGER PRIMARY KEY CHECK(id=1), value TEXT NOT NULL, updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS ai_blocked_accounts (user_id TEXT PRIMARY KEY, created_at INTEGER NOT NULL);
