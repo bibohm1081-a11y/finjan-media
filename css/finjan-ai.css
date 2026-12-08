@@ -54,3 +54,13 @@
 #fai-panel .fai-row .fai-send:hover{color:var(--bg);background:var(--blue)}
 @media(max-width:380px){#fai-panel .fai-head{gap:1px;padding-inline:5px}#fai-panel .fai-brand{font-size:16px;gap:3px}#fai-panel .fai-head button{width:26px}}
 @media(max-height:480px){#fai-panel.fai-empty .fai-messages{padding:5px;overflow:auto}#fai-panel .fai-welcome svg{width:36px;height:36px}#fai-panel .fai-welcome{gap:2px}}
+/* V5.2: unified, accessible conversation tools */
+#fai-panel .fai-tools{gap:3px;align-items:center}
+#fai-panel .fai-tools button,#fai-panel .fai-table-copy,#fai-panel .fai-chip button{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);border:0;background:transparent;box-shadow:none;min-width:32px;min-height:32px;padding:5px;transition:color 150ms}
+#fai-panel .fai-tools button svg,#fai-panel .fai-table-copy svg,#fai-panel .fai-chip button svg,#fai-panel .fai-sub[data-view=attachments] button svg{width:20px;height:20px;flex:none}
+#fai-panel .fai-tools button:hover,#fai-panel .fai-tools button[aria-pressed=true],#fai-panel .fai-table-copy:hover,#fai-panel .fai-chip button:hover{color:var(--blue);background:transparent}
+#fai-panel .fai-table-copy{font-size:12px}#fai-panel .fai-table-wrap{max-width:100%;overflow:auto}#fai-panel .fai-rich table{border-collapse:collapse;min-width:100%}#fai-panel .fai-rich th,#fai-panel .fai-rich td{border:0;border-bottom:1px solid var(--edge);padding:9px;text-align:start}
+#fai-panel .fai-history-group{font-size:12px;color:var(--muted);font-weight:500;margin:12px 0 2px}
+#fai-panel .fai-sub[data-view=attachments] button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;background:transparent;text-align:start}#fai-panel .fai-sub[data-view=attachments] button:hover{color:var(--blue)}
+#fai-panel .fai-jump{position:absolute;bottom:155px;left:50%;transform:translateX(-50%);z-index:3;border:1px solid var(--edge);border-radius:50%;background:var(--bg);width:36px;height:36px;display:grid;place-items:center;padding:6px}#fai-panel .fai-jump svg{width:20px;height:20px}#fai-panel .fai-jump:hover{color:var(--blue);background:var(--bg)}
+#fai-panel[data-mobile=true] .fai-tools button{min-width:36px;min-height:36px}
