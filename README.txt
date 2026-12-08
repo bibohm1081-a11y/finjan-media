@@ -1,9 +1,8 @@
-FINJAN AI V1.0 / Site V4.9 — interactive preview
-
-INSTALL: upload js/main.js, js/finjan-ai-config.js, js/finjan-ai.js, css/finjan-ai.css to matching paths. The main.js base is byte-identical to GitHub blob a7df09f458e4df5128d9eb2f3fb38a4650fae86c; only an isolated loader is appended. No HTML pages or existing CSS are replaced. Clear cached main.js after upload. The original feedback page remains accessible by its URL, but its floating shortcut is hidden while AI is enabled. The AI launcher appears on all pages loading main.js, except identified admin/editor/dashboard pages.
-
-PREVIEW: extract the separate preview ZIP and open ai-preview.html. For best storage behavior serve from the same local origin or upload the preview files to a test folder. ai-editor-preview.html is a local demonstration host for mountFinjanAIManager(host), not a new production CMS. The editor can export finjan-ai-config.js; upload that file for global settings. No auto publishing.
-
-All answers and points are simulated. No backend, provider, API key, login or billing. No file contents read/uploaded. Speech recognition requires explicit permission and may use browser vendor service. Session storage retains chat across same-tab navigation; optional browser history is not a secure account store. No public share links. Do not enter sensitive information. Context reference links are not supporting evidence. No automatic recommendations. Layout B is the default preview choice; A also implemented. Push layout C, rich structured answers, live knowledge retrieval, registered-account preview and comprehensive editorial integration are not complete. Response modes change simulation and cost, not actual AI reasoning. Service state controls are simulated. The manager exposes a subset of design/behavior settings; no verified existing CMS mount point.
-
-QA: node --check for all JS files. Browser launch worked but navigation to local HTTP was blocked by administrator policy; no runtime or visual pass claimed. Rollback: restore js/main.js from separate backup. Existing theme/golden spotlight unchanged.
+FINJAN AI Next Generation V2 — production integration, stage 1 (V5.0)
+Upload js/main.js, js/finjan-ai.js, js/finjan-ai-design.js into repository js/.
+Upload css/finjan-ai.css into css/. finjan-mark.svg is the standalone logo, optional root upload; the UI uses the same paths inline to animate the star.
+Do not replace worker.js, finjan-auth.js, finjan-ai-config.js, or database. Public release stays disabled as before.
+This is a real front-end integration, not a mock. The existing API and login path are preserved. It is not yet a complete implementation of all 31 specification sections.
+Node syntax validation passed. Browser testing was blocked by the local environment; verify in the deployed site before wider use.
+Known pending: streaming and actual server cancellation; full mode/attachment menus and history management; citation/visualization expansion; settings publication and editor authorization; real mobile keyboard and cross-browser tests; integration with every existing layout. Stop currently stops display only; the request may continue on server. Draft is local session storage, not cross-device. Last conversation restore uses account-scoped local session ID and fetches with authorization. Design preferences are local only.
+Rollback: restore the 3 original files from the separate backup ZIP. No database changes necessary.
