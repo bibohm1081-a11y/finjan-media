@@ -64,3 +64,11 @@
 #fai-panel .fai-sub[data-view=attachments] button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;background:transparent;text-align:start}#fai-panel .fai-sub[data-view=attachments] button:hover{color:var(--blue)}
 #fai-panel .fai-jump{position:absolute;bottom:155px;left:50%;transform:translateX(-50%);z-index:3;border:1px solid var(--edge);border-radius:50%;background:var(--bg);width:36px;height:36px;display:grid;place-items:center;padding:6px}#fai-panel .fai-jump svg{width:20px;height:20px}#fai-panel .fai-jump:hover{color:var(--blue);background:var(--bg)}
 #fai-panel[data-mobile=true] .fai-tools button{min-width:36px;min-height:36px}
+
+/* V5.3: quota notice and in-panel back navigation */
+#fai-panel .fai-status[hidden]{display:none!important}
+#fai-panel .fai-status:not([hidden]){text-align:center;color:var(--copper,#D6AD83);font-variant-numeric:tabular-nums;margin:0 0 8px;padding:6px 8px}
+#fai-panel .fai-sub>.fai-back:not(:first-child){display:none!important}
+#fai-panel .fai-sub>.fai-back:first-child{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--blue);border:0;background:var(--bg);padding:10px 4px;margin:0 0 12px;position:sticky;top:0;z-index:2;text-align:start;width:100%}
+#fai-panel .fai-back svg{width:21px;height:21px;flex:none}
+#fai-panel .fai-sub[data-view=memory]{inset:64px 0 0;max-height:none;border:0;border-radius:0;background:var(--bg);box-shadow:none;padding:18px;z-index:5;overflow:auto}
