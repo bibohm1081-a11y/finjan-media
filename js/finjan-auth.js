@@ -20,17 +20,18 @@
    s.onerror=()=>{clearTimeout(timer);reject(new Error('Auth library unavailable'))};d.head.append(s);
  });
  function avatar(node,user){if(!node)return;node.replaceChildren();if(!user){node.innerHTML=originalIcon;return}
-   const meta=user.user_metadata||{},name=String(meta.full_name||meta.name||user.email||'?');
+   const meta=user.user_metadata||{},name=String(meta.finjan_name||meta.full_name||meta.name||user.email||'?');
    const fallback=()=>{const a=el('span',Array.from(name.trim())[0]?.toUpperCase()||'?');a.style.cssText='font-weight:700;font-size:1.05em;display:grid;place-items:center;width:100%;height:100%';node.replaceChildren(a)};
+   if(meta.finjan_avatar_hidden)return fallback();
    try{const u=new URL(meta.avatar_url||meta.picture||'');if(u.protocol!=='https:'||!(u.hostname==='googleusercontent.com'||u.hostname.endsWith('.googleusercontent.com')))return fallback();
      const img=el('img');img.alt='';img.referrerPolicy='no-referrer';img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%;display:block';img.onerror=fallback;img.src=u.href;node.append(img);
    }catch{fallback()}
  }
  function markPreview(){try{if(new URLSearchParams(location.search).get('aiPreview')==='1')sessionStorage.setItem(previewKey,'1')}catch{}}
  function restorePreview(){try{if(sessionStorage.getItem(previewKey)==='1'&&session){sessionStorage.removeItem(previewKey);const u=new URL(location.href);u.searchParams.set('aiPreview','1');history.replaceState(history.state,'',u.href)}}catch{}}
- function render(){const p=panel(),b=profile();if(!p||!b)return;const f=p.querySelector('.profile-form'),user=session?.user||null;if(!f)return;
+ function render(){if(w.FinjanHub?.renderMenu&&!recovery){w.FinjanHub.renderMenu(session?.user||null,failed);return}const p=panel(),b=profile();if(!p||!b)return;const f=p.querySelector('.profile-form'),user=session?.user||null;if(!f)return;
    avatar(b,user);avatar(p.querySelector('.avatar'),user);b.setAttribute('aria-label',user?t('حسابي','My account'):t('تسجيل الدخول','Sign in'));
-   p.querySelector('.profile-name').textContent=user?String(user.user_metadata?.full_name||user.user_metadata?.name||user.email||'FINJAN'):t('زائر','Guest');
+   p.querySelector('.profile-name').textContent=user?String(user.user_metadata?.finjan_name||user.user_metadata?.full_name||user.user_metadata?.name||user.email||'FINJAN'):t('زائر','Guest');
    p.querySelector('.profile-summary .panel-note').textContent=user?(user.email||''):t('حساب موحد لموقع فنجان','One account for Finjan Media');
    f.replaceChildren();f.onsubmit=e=>e.preventDefault();const status=el('p');status.className='panel-note profile-status';status.setAttribute('role','status');
    if(failed){status.textContent=t('تعذر تحميل تسجيل الدخول. أعد تحميل الصفحة.','Sign-in unavailable. Reload the page.');f.append(status);return}
@@ -49,6 +50,8 @@
    client.auth.onAuthStateChange((event,next)=>{const wasInitialized=initialized;const old=session?.user?.id||null;session=next; if(event==='PASSWORD_RECOVERY')recovery=true;const changed=old!==(next?.user?.id||null);setTimeout(()=>{restorePreview();render();if(recovery)openProfile();if(wasInitialized&&event!=='INITIAL_SESSION'&&changed&&!recovery){const ai=d.getElementById('fai-panel');if(ai){ai.hidden=true;ai.replaceChildren()}location.reload()}},0)});
    const {data,error}=await client.auth.getSession();if(error)throw error;session=data.session;restorePreview();initialized=true;render();if(recovery)openProfile();
  }catch{failed=true;initialized=true;render()}}
- w.FinjanAuth={get user(){return session?.user||null},get available(){return !!client&&!failed},open:openProfile,async token(expectedId){if(!client)throw new Error('Sign in required');const {data,error}=await client.auth.getSession();if(error||!data.session||data.session.user.id!==expectedId)throw new Error('Sign in required');return data.session.access_token}};
+ const unwrap=async(p)=>{const {data,error}=await p;if(error)throw error;return data};
+ const requireClient=()=>{if(!client||failed)throw Error(t('المصادقة غير متاحة','Authentication unavailable'));return client};
+ w.FinjanAuth={get recovery(){return recovery},get client(){return requireClient()},async login(email,password){return unwrap(requireClient().auth.signInWithPassword({email,password}))},async signup(name,email,password){markPreview();return unwrap(requireClient().auth.signUp({email,password,options:{emailRedirectTo:REDIRECT,data:{finjan_name:name}}}))},async google(){markPreview();return unwrap(requireClient().auth.signInWithOAuth({provider:'google',options:{redirectTo:REDIRECT}}))},async reset(email){return unwrap(requireClient().auth.resetPasswordForEmail(email,{redirectTo:REDIRECT}))},async update(attrs){const data=await unwrap(requireClient().auth.updateUser(attrs));if(data?.user&&session)session={...session,user:data.user};render();return data},async finishRecovery(password){await unwrap(requireClient().auth.updateUser({password}));recovery=false;render()},async logout(scope='local'){return unwrap(requireClient().auth.signOut({scope}))},get user(){return session?.user||null},get available(){return !!client&&!failed},open:openProfile,async token(expectedId){if(!client)throw new Error('Sign in required');const {data,error}=await client.auth.getSession();if(error||!data.session||data.session.user.id!==expectedId)throw new Error('Sign in required');return data.session.access_token}};
  render();w.FinjanAuth.ready=initialize();
 })();
