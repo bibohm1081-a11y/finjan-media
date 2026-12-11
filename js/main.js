@@ -72,6 +72,6 @@ translateUI(document.body);if(lang==='en'){document.title=tr(pages.find(p=>p[0]=
 /* V7 contact: load only on contact page after existing account initialization. */
 if(document.body.dataset.page==='contact'){
  const contactBase=new URL('./',document.currentScript.src);
- const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('../css/finjan-contact.css?v=720',contactBase);document.head.append(style);
- const script=document.createElement('script');script.src=new URL('finjan-contact.js?v=720',contactBase);document.head.append(script);
+ const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('../css/finjan-contact.css?v=730',contactBase);document.head.append(style);
+ const script=document.createElement('script');script.src=new URL('finjan-contact.js?v=730',contactBase);document.head.append(script);
 }
