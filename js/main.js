@@ -68,3 +68,10 @@ translateUI(document.body);if(lang==='en'){document.title=tr(pages.find(p=>p[0]=
 
 /* FINJAN AI: independent loader; existing header/search/news code unchanged. */
 (()=>{const base=new URL('./',document.currentScript.src);const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/finjan-ai.css?v=503',base);document.head.append(css);const config=document.createElement('script');config.src=new URL('finjan-ai-config.js?v=491',base);config.onload=config.onerror=()=>{const start=()=>{const load=()=>{const s=document.createElement('script');s.src=new URL('finjan-ai.js?v=650',base);document.head.append(s)};const design=document.createElement('script');design.src=new URL('finjan-ai-design.js?v=502',base);design.onload=design.onerror=load;document.head.append(design)};const auth=document.createElement('script');auth.src=new URL('finjan-auth.js?v=600',base);const hub=()=>{const hcss=document.createElement('link');hcss.rel='stylesheet';hcss.href=new URL('../css/finjan-hub.css?v=600',base);document.head.append(hcss);const hc=document.createElement('script');hc.src=new URL('finjan-hub-config.js?v=600',base);const loadHub=()=>{const h=document.createElement('script');h.src=new URL('finjan-hub.js?v=660',base);document.head.append(h)};hc.onload=hc.onerror=loadHub;document.head.append(hc);start()};auth.onload=()=>Promise.resolve(window.FinjanAuth?.ready).then(hub,hub);auth.onerror=hub;document.head.append(auth)};document.head.append(config)})();
+
+/* V7 contact: load only on contact page after existing account initialization. */
+if(document.body.dataset.page==='contact'){
+ const contactBase=new URL('./',document.currentScript.src);
+ const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('../css/finjan-contact.css?v=700',contactBase);document.head.append(style);
+ const script=document.createElement('script');script.src=new URL('finjan-contact.js?v=700',contactBase);document.head.append(script);
+}
