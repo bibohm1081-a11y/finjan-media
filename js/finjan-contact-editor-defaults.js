@@ -11,13 +11,15 @@ window.FinjanContactEditorDefaults={
   "order": [
     "hero",
     "direct",
-    "social",
-    "partners",
-    "resources",
+    "story",
     "faq",
-    "story"
+    "partners",
+    "resources"
   ],
-  "hidden": [],
+  "hidden": [
+    "partners",
+    "resources"
+  ],
   "hero": {
     "title": [
       "تواصل معنا",
@@ -105,11 +107,12 @@ window.FinjanContactEditorDefaults={
     "button": [
       "شاركنا حكايتك",
       "Share your story"
-    ]
+    ],
+    "messageType": "story"
   },
   "form": {
     "max": 3000,
-    "ratio": 55,
+    "ratio": 60,
     "attachments": {
       "maxFiles": 5,
       "maxFileBytes": 10485760,
@@ -217,5 +220,46 @@ window.FinjanContactEditorDefaults={
       ]
     ]
   ],
-  "resources": []
+  "resources": [],
+  "layoutVersion": 791,
+  "socialDesign": {
+    "title": [
+      "تابع عالم فنجان",
+      "Follow Finjan"
+    ],
+    "description": [
+      "كن قريبًا من الحكاية أينما كنت.",
+      "Stay close to the story wherever you are."
+    ],
+    "columns": 3,
+    "iconSize": 30,
+    "touchSize": 72,
+    "gap": 14,
+    "hoverMs": 180,
+    "showUnlinked": true,
+    "hidden": []
+  },
+  "profileDesign": {
+    "welcome": [
+      "أهلًا بك، {name}.",
+      "Welcome, {name}."
+    ],
+    "description": [
+      "مساحتك الشخصية في عالم فنجان.",
+      "Your personal space at Finjan."
+    ],
+    "order": [
+      "ai",
+      "shortcuts",
+      "notices"
+    ],
+    "hidden": [],
+    "hiddenShortcuts": [],
+    "noticeCount": 3,
+    "hideEmptyNotices": false,
+    "coverHeight": 220,
+    "mobileCoverHeight": 150,
+    "avatarSize": 108,
+    "mobileAvatarSize": 88
+  }
 };

@@ -1,0 +1,6 @@
+PASS contact guest DOM ar/dark/1280: legacy config migration; sections; social link filtering; FAQ; horizontal overflow
+PASS contact guest DOM en/light/390: legacy config migration; sections; social link filtering; FAQ; horizontal overflow
+PASS contact guest DOM ar/light/768: legacy config migration; sections; social link filtering; FAQ; horizontal overflow
+PASS contact guest DOM en/dark/360: legacy config migration; sections; social link filtering; FAQ; horizontal overflow
+Node syntax: all JS files passed.
+Mocked public config/social library, not production. Browser navigation to local and intercepted URLs blocked by administrator; signed-in profile, return redirect, live Supabase/worker/storage, actual deployed site, and full V7.9 stylesheet integration not verified.
