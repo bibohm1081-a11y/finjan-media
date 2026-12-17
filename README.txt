@@ -1,1 +1,1 @@
-Upload JS to js/ and about.html to root. Keep existing assets/audio/finjan-news.mp3 (licensed source supplied by user). No CSS changes. Rollback: restore V8.5 about.html.
+Upload js and about.html. Keep existing CSS/images. Upload your licensed MP3 as assets/audio/finjan-news.mp3; optionally convert to Ogg Vorbis as assets/audio/finjan-news.ogg (preferred source). Audio starts on click. No SQL. Rollback: restore previous about.html.
