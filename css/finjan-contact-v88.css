@@ -1,0 +1,13 @@
+/* V8.8 — scoped cinematic backgrounds, independent from contact logic. */
+body[data-page="contact"] .fc-root {--fc88-hero:url('../assets/images/contact/studio.webp');--fc88-form:url('../assets/images/contact/message.svg');--fc88-social:url('../assets/images/contact/network.svg');--fc88-story:url('../assets/images/contact/story.svg');--fc88-shade:rgba(20,32,43,.88);--fc88-strong:rgba(20,32,43,.98);}
+html[data-theme="light"] body[data-page="contact"] .fc-root{--fc88-shade:rgba(248,246,241,.88);--fc88-strong:rgba(248,246,241,.98);}
+html body[data-page="contact"] .fc-root .fc-hero:not(:has(.fc-hero-picture,.fc-hero-video)) .fc-hero-text{min-height:clamp(260px,35vw,450px);background:linear-gradient(270deg,#14202bf5 0%,#14202bd9 35%,#14202b33 100%),var(--fc88-hero) center 40%/cover no-repeat;color:#fff;}
+html body[data-page="contact"] .fc-root .fc-hero:not(:has(.fc-hero-picture,.fc-hero-video)) .fc-hero-text :is(h1,p){color:#f4f5f7;max-width:60%;}
+html body[data-page="contact"] .fc-root .fc-hero:not(:has(.fc-hero-picture,.fc-hero-video)) .fc-kicker{color:#d6ae78;}
+html[dir="ltr"] body[data-page="contact"] .fc-root .fc-hero:not(:has(.fc-hero-picture,.fc-hero-video)) .fc-hero-text{background:linear-gradient(90deg,#14202bf5,#14202bd9 35%,#14202b33),var(--fc88-hero) center/cover;}
+html body[data-page="contact"] .fc-root .fc-glass#contact-form{background:linear-gradient(180deg,var(--fc88-shade),var(--fc88-strong) 350px),var(--fc88-form) center top/100% auto no-repeat,var(--v79-card);}
+html body[data-page="contact"] .fc-root .fc-social-grid-panel{background:linear-gradient(var(--fc88-shade),var(--fc88-strong)),var(--fc88-social) center/cover no-repeat;}
+html body[data-page="contact"] .fc-root .fc-story.fc-no-photo{min-height:300px;background:linear-gradient(270deg,var(--fc88-strong) 10%,var(--fc88-shade) 55%,transparent),var(--fc88-story) left center/cover no-repeat;}
+html body[data-page="contact"] .fc-root .fc-story.fc-no-photo .fc-editorial-text{max-width:65%;}
+html body[data-page="contact"] .fc-root .fc-faq{padding:clamp(20px,4vw,48px);background:linear-gradient(125deg,var(--v79-card),var(--v79-bg));}
+@media(max-width:760px){html body[data-page="contact"] .fc-root .fc-hero:not(:has(.fc-hero-picture,.fc-hero-video)) .fc-hero-text{background:linear-gradient(0deg,#14202bf5,#14202b55),var(--fc88-hero) center/cover;justify-content:end;}html body[data-page="contact"] .fc-root .fc-hero:not(:has(.fc-hero-picture,.fc-hero-video)) .fc-hero-text :is(h1,p),html body[data-page="contact"] .fc-root .fc-story.fc-no-photo .fc-editorial-text{max-width:100%;}html body[data-page="contact"] .fc-root .fc-story.fc-no-photo{background:linear-gradient(var(--fc88-shade),var(--fc88-strong)),var(--fc88-story) center/cover;}}
