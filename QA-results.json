@@ -1,12 +1,54 @@
-{
-  "platforms": 16,
-  "original": 1,
-  "visible": [
-    "Telegram",
-    "YouTube"
-  ],
-  "managerOptions": 17,
-  "invalidUrl": true,
-  "email": true,
-  "errors": []
-}
+[
+  {
+    "viewport": "1440x900",
+    "lang": "ar",
+    "theme": "dark",
+    "scenes": 8,
+    "zoom": [
+      "1.0073",
+      "1.4343"
+    ],
+    "overflow": false,
+    "reduced_motion": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "390x844",
+    "lang": "ar",
+    "theme": "dark",
+    "scenes": 8,
+    "zoom": [
+      "1.0076",
+      "1.4573"
+    ],
+    "overflow": false,
+    "reduced_motion": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "1280x720",
+    "lang": "en",
+    "theme": "light",
+    "scenes": 8,
+    "zoom": [
+      "1.0087",
+      "1.5181"
+    ],
+    "overflow": false,
+    "reduced_motion": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "360x740",
+    "lang": "en",
+    "theme": "light",
+    "scenes": 8,
+    "zoom": [
+      "1.0085",
+      "1.5072"
+    ],
+    "overflow": false,
+    "reduced_motion": true,
+    "page_errors": []
+  }
+]
