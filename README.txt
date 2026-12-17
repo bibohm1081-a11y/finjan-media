@@ -1,1 +1,2 @@
-V8.5.4: Upload about.html and js/finjan-about-v854.js. Requires existing V8.3 CSS/images and assets/audio/finjan-news.ogg (provided separately for the user from their uploaded original). Ensure public hosting complies with your music license. No SQL. Rollback: restore rollback/about.html with V8.5.3 JS still present.
+V8.6 — Silent edition
+Upload assets/images/about/*.webp, css/finjan-about-v86.css, js/finjan-about-v86.js, then about.html. No audio files or audio code. Old audio files may be deleted if unused by other pages. No changes to main.js, SQL or Cloudflare.
