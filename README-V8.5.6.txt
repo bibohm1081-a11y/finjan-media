@@ -1,0 +1,1 @@
+Upload about.html, css/finjan-about-v83.css, js/finjan-about-v856.js, assets/images/about/*.webp. Supply licensed assets/audio/finjan-news.mp3 (original) and optionally finjan-news.wav from private preview. Do not upload preview or rollback. No SQL. Restore previous about.html to roll back.
