@@ -1,2 +1,2 @@
-V8.6 — Silent edition
-Upload assets/images/about/*.webp, css/finjan-about-v86.css, js/finjan-about-v86.js, then about.html. No audio files or audio code. Old audio files may be deleted if unused by other pages. No changes to main.js, SQL or Cloudflare.
+FINJAN V8.7 — Modern Slate (Contact only)
+Upload css/finjan-contact-v87.css into css/ first, then contact.html into repository root. Do not upload rollback or README. No JS, SQL, account, audio or other page changes. Existing light palette remains unchanged; spacing applies to both themes. Rollback: restore rollback/contact.html; remove optional new stylesheet. Existing editor settings for social icons remain untouched. No live database or deployment test.

@@ -1,0 +1,33 @@
+/* FINJAN V8.7 — Modern Slate. Contact only; original functions unchanged. */
+html:not([data-theme="light"]) body[data-page="contact"] main.fc-root {
+  --v79-bg:#202830;--v79-card:#2C3640;--v79-field:#3B4650;
+  --v79-ink:#F4F5F7;--v79-muted:#C6D0D9;--v79-accent:#D6AE78;
+  --v79-edge:#ffffff18;--v79-on-accent:#202830;
+  --fc-accent:var(--v79-accent);--fc-surface:var(--v79-card);
+  --fc-text:var(--v79-ink);--fc-muted:var(--v79-muted);
+  color:var(--v79-ink);
+}
+html body[data-page="contact"] main.fc-root {
+  width:100%;max-width:none;margin-inline:auto;
+  padding-inline:max(clamp(16px,4vw,48px),calc((100% - 1144px)/2));
+  padding-block:clamp(30px,5vw,64px) clamp(56px,7vw,88px);
+  gap:clamp(32px,5vw,72px);
+}
+html body[data-page="contact"] .fc-root .fc-direct {gap:clamp(20px,3vw,36px);}
+html body[data-page="contact"] .fc-root :is(.fc-glass,.fc-hub,.fc-social-grid-panel,.fc-story,.fc-hero-text) {
+  border:1px solid var(--v79-edge);box-shadow:none;
+  padding:clamp(22px,3.3vw,42px);
+}
+html:not([data-theme="light"]) body[data-page="contact"] .fc-root :is(.fc-glass,.fc-hub,.fc-social-grid-panel,.fc-story,.fc-hero-text){background:var(--v79-card);color:var(--v79-ink);}
+html body[data-page="contact"] .fc-root .fc-hero-text {padding:clamp(28px,5vw,68px);}
+html body[data-page="contact"] .fc-root .fc-form {gap:20px;}
+html body[data-page="contact"] .fc-root .fc-field {gap:9px;}
+html body[data-page="contact"] .fc-root .fc-field :is(input,select,textarea){padding:13px 15px;min-height:48px;}
+html:not([data-theme="light"]) body[data-page="contact"] .fc-root .fc-field :is(input,textarea)::placeholder {color:#C6D0D9;opacity:1;}
+html:not([data-theme="light"]) body[data-page="contact"] .fc-root .fc-field select option{background:#3B4650;color:#F4F5F7;}
+html:not([data-theme="light"]) body[data-page="contact"] .fc-root :is(.fc-muted,.fc-social-status,.fc-attach>p:last-child){color:var(--v79-muted);}
+html body[data-page="contact"] .fc-root .fc-social-grid {margin-top:26px;}
+html body[data-page="contact"] .fc-root .fc-social-grid .fc-social-link {padding-block:12px;}
+html body[data-page="contact"] .fc-root .fc-question {border:0;border-bottom:1px solid var(--v79-edge);background:transparent;padding:20px 6px;margin:0;border-radius:0;}
+html body[data-page="contact"] .fc-root .fc-story {padding:clamp(30px,5vw,60px);}
+@media(max-width:760px){html body[data-page="contact"] main.fc-root{padding-inline:16px;gap:36px;}html body[data-page="contact"] .fc-root .fc-direct{grid-template-columns:minmax(0,1fr);gap:24px;}html body[data-page="contact"] .fc-root .fc-hero-text{padding:28px 22px;}}
