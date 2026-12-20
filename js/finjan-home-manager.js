@@ -1,0 +1,21 @@
+(()=>{'use strict';
+const w=window,S=w.FinjanStudioSchema,M=w.FinjanHomeModel;if(!S||!M||document.body.dataset.page!=='index')return;
+const ids={hero:'editorial-hero',videos:'latest-videos',archive:'finjan-archive',articles:'latest-articles'},get=g=>document.getElementById(ids[g]);
+const originalOrder=S.HOME_ORDER,signatures=new Map(),styles=new Map();let liveHidden=false;
+const map=(d,g,obj,keys)=>{for(const [key,prop] of Object.entries(keys))if(d['home_'+g+'_'+key]!==undefined)obj[prop]=d['home_'+g+'_'+key];return obj};
+const off=(d,g,obj,keys)=>{for(const [key,prop] of Object.entries(keys))if(d['home_'+g+'_'+key]===true)obj[prop]=false;return obj};
+const scoped=(d,g)=>Object.fromEntries(Object.entries(d).filter(([k])=>(k.startsWith('home_'+g+'_')||k===({videos:'home_video_rows',articles:'home_article_rows'}[g]))&&!k.endsWith('_space')&&!k.endsWith('_hide')));
+function whenChanged(g,d,fn){const sig=JSON.stringify(scoped(d,g));if(signatures.get(g)===sig)return;const previously=signatures.has(g);if(sig==='{}'&&!previously){signatures.set(g,sig);return}fn();signatures.set(g,sig)}
+function coverLink(v){if(!v.href&&v.previewUrl)v.href=v.previewUrl;return v}
+function apply(raw){const d=S.clean(raw),root=document.getElementById('content');if(!root)return;
+ const order=d.home_order||originalOrder,anchor=root.querySelector('.opinion-float');if(anchor){const actual=[...root.children].filter(n=>Object.values(ids).includes(n.id)).map(n=>Object.keys(ids).find(k=>ids[k]===n.id));if(JSON.stringify(actual)!==JSON.stringify(order)){for(const key of order){const n=get(key);if(n)root.insertBefore(n,anchor)}}}
+ for(const [g,id] of Object.entries(ids)){const n=get(g);if(!n)continue;if(!styles.has(g))styles.set(g,n.style.marginBlockEnd);const val=d['home_'+g+'_space'];const margin=val===undefined?styles.get(g):val+'px';if(n.style.marginBlockEnd!==margin)n.style.marginBlockEnd=margin}
+ whenChanged('hero',d,()=>{const base=w.FINJAN_HERO||{},settings=map(d,'hero',{...base.settings},{height:'desktopHeight',tablet:'tabletHeight',mobile:'mobileHeight',image:'imageWidth',title:'titleSize',gradient:'gradient',transition:'transitionMs',effect:'transition',bg:'background',ink:'titleColor',accent:'bronze'});off(d,'hero',settings,{pause:'autoplay',no_loop:'loop',no_video_loop:'videoLoop',no_dots:'pagination'});const scenes=d.home_hero_rows?M.resolve('hero',d.home_hero_rows).filter(v=>v.image).map(coverLink):base.scenes;w.finjanRenderHero?.({...base,settings,scenes})});
+ whenChanged('videos',d,()=>{const c=map(d,'videos',{...w.FINJAN_HOME_VIDEOS},{long:'longCount',short:'shortCount',gap:'gap',radius:'radius',accent:'bronze'});off(d,'videos',c,{no_preview:'preview',no_samples:'showSamples'});if(d.home_video_rows)c.items=M.resolve('videos',d.home_video_rows).filter(v=>v.image).map(coverLink);w.finjanRenderHomeVideos?.(c)});
+ whenChanged('archive',d,()=>{const base=w.FINJAN_ARCHIVE_CONFIG||{},settings=map(d,'archive',{...base.settings},{height:'height',media:'mediaWidth',title:'titleSize',bg:'background'});off(d,'archive',settings,{no_autoplay:'autoplay',no_loop:'loop'});let c={...base,settings};if(d.home_archive_rows){c.items=M.resolve('archive',d.home_archive_rows).filter(v=>v.image).map(coverLink);c.featured=c.items[0]?.id||''}w.finjanRenderArchive?.(c)});
+ whenChanged('articles',d,()=>{let c={...w.FINJAN_ARTICLES_SETTINGS,...w.FINJAN_HOME_ARTICLES};map(d,'articles',c,{count:'limit',columns:'columns'});off(d,'articles',c,{no_samples:'showSamples'});c.style=map(d,'articles',{...c.style},{gap:'gap',radius:'radius',accent:'bronze'});if(d.home_article_rows)c={...c,...M.articleConfig(d.home_article_rows)};w.FinjanHomeArticles?.render(get('articles'),w.FINJAN_ARTICLES||[],c)});
+ const hide=d.home_live_hide===true;if(hide!==liveHidden){liveHidden=hide;const base=w.FINJAN_LIVE||{};w.FinjanLive?.apply(hide?{...base,state:'normal'}:base)}
+ const hero=get('hero');if(hero){if(d.home_hero_hide===true||hero.hasAttribute('data-finjan-empty-hero'))hero.setAttribute('data-finjan-home-hide','1');else hero.removeAttribute('data-finjan-home-hide')}
+}
+const style=document.createElement('style');style.textContent='[data-finjan-home-hide="1"],[data-finjan-empty-hero]{display:none!important}';document.head.append(style);w.FinjanHomeManager={apply};
+})();

@@ -1,6 +1,6 @@
 const fs=require('fs');require('../js/finjan-studio-schema.js');const rules={};
 for(const f of FinjanStudioSchema.fields){rules[f.key]={type:f.type,...(f.type==='number'?{min:f.min,max:f.max}:{}),...(f.type==='choice'?{options:f.options.map(x=>x[0])}:{}),...(f.logo?{logo:true}:{})}}
-const sql=String.raw`-- FINJAN V9.3: expand the existing server-side allowlist; no content/table changes.
+const sql=String.raw`-- FINJAN V9.5: expand the existing server-side allowlist; no content/table changes.
 begin;
 do $$ begin
  if to_regprocedure('public.finjan_studio_validate(jsonb)') is null then raise exception 'V9.1 must be installed first'; end if;
@@ -11,7 +11,7 @@ declare
  rules constant jsonb := '__RULES__'::jsonb;
  nav constant jsonb := '["index","videos","articles","beyond","live","about","contact"]'::jsonb;
  tools constant jsonb := '["search","language","theme","notifications","profile","menu"]'::jsonb;
- k text; v jsonb; r jsonb; kind text; s text; item jsonb; x text; a text; b text; u text; st text; en text;
+ k text; v jsonb; r jsonb; rowkey text; kind text; s text; item jsonb; x text; a text; b text; u text; st text; en text;
  url_pattern constant text := $re$^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?([/?#][^[:space:]\\<>"']*)?$$re$;
  local_pattern constant text := $re$^[A-Za-z0-9_-]+\.html([?#][^[:space:]\\<>"']*)?$$re$;
  logo_pattern constant text := $re$^assets/[A-Za-z0-9_./%-]+\.(webp|png|jpe?g|avif|svg)$$re$;
@@ -38,6 +38,25 @@ begin
    if jsonb_typeof(v)<>'array' then raise exception 'Invalid order: %',k;end if;
    if kind='order' and (jsonb_array_length(v)<>7 or not(v @> nav and nav @> v)) then raise exception 'Invalid navigation order: %',k;end if;
    if kind='toolorder' and (jsonb_array_length(v)<>6 or not(v @> tools and tools @> v)) then raise exception 'Invalid tools order: %',k;end if;
+  elsif kind='homeorder' then
+   if jsonb_typeof(v)<>'array' then raise exception 'Invalid homepage order';end if;
+   if jsonb_array_length(v)<>4 or not(v @> '["hero","videos","archive","articles"]'::jsonb and '["hero","videos","archive","articles"]'::jsonb @> v) then raise exception 'Invalid homepage order';end if;
+  elsif kind='homerows' then
+   if jsonb_typeof(v)<>'array' then raise exception 'Invalid homepage list';end if;
+   if jsonb_array_length(v)>12 then raise exception 'Too many homepage items';end if;
+   for item in select value from jsonb_array_elements(v) loop
+    if jsonb_typeof(item)<>'object' then raise exception 'Invalid homepage item';end if;
+    if not(item ?& array['ref','type','title','titleEn','description','descriptionEn','category','categoryEn','image','video','href','seconds','fit','sample']) or exists(select 1 from jsonb_object_keys(item) j(key) where key not in ('ref','type','title','titleEn','description','descriptionEn','category','categoryEn','image','video','href','seconds','fit','sample')) then raise exception 'Invalid homepage item keys';end if;
+    if exists(select 1 from jsonb_each(item) j where jsonb_typeof(j.value)<>'string') then raise exception 'Invalid homepage value';end if;
+    if item->>'ref' !~ '^[A-Za-z0-9_-]{0,80}$' or item->>'type' not in ('image','video','short','article') or item->>'fit' not in ('cover','contain') or item->>'sample' not in ('yes','no') or item->>'seconds' !~ '^([1-9]|[1-5][0-9]|60)$' then raise exception 'Invalid homepage properties';end if;
+    if btrim(item->>'title')='' and btrim(item->>'titleEn')='' and btrim(item->>'ref')='' then raise exception 'Missing homepage title';end if;
+    foreach rowkey in array array['title','titleEn','category','categoryEn','description','descriptionEn'] loop
+     if char_length(item->>rowkey)>(case when rowkey in ('description','descriptionEn') then 500 else 160 end) then raise exception 'Homepage text too long';end if;
+    end loop;
+    u:=item->>'image';if char_length(u)>400 or (u<>'' and not(u ~ url_pattern or (u ~* logo_pattern and position('..' in u)=0))) then raise exception 'Invalid homepage image';end if;
+    u:=item->>'href';if char_length(u)>400 or (u<>'' and not(u ~ url_pattern or u ~ local_pattern)) then raise exception 'Invalid homepage link';end if;
+    u:=item->>'video';if char_length(u)>400 or (u<>'' and not((u ~ url_pattern and u ~* $re$\.(mp4|webm)([?#]|$)$re$) or (u ~* $re$^assets/[A-Za-z0-9_./%-]+\.(mp4|webm)$$re$ and position('..' in u)=0))) then raise exception 'Invalid homepage video';end if;
+   end loop;
   elsif kind in ('items','submenus') then
    if jsonb_typeof(v)<>'array' then raise exception 'Invalid list: %',k;end if;
    if jsonb_array_length(v)>12 then raise exception 'Too many items: %',k;end if;
@@ -69,6 +88,11 @@ end $studio$;
 -- Transactional validation smoke tests: abort migration on an incorrect rule.
 do $check$
 begin
+ perform public.finjan_studio_validate('{"home_order":["articles","hero","archive","videos"],"home_hero_rows":[{"ref":"","type":"video","title":"Test","titleEn":"","description":"","descriptionEn":"","category":"","categoryEn":"","image":"https://example.com/a.png","video":"https://example.com/a.mp4","href":"https://youtu.be/abc","seconds":"5","fit":"cover","sample":"no"}]}'::jsonb);
+ begin
+   perform public.finjan_studio_validate('{"home_order":["hero","hero","archive","videos"]}'::jsonb);
+   raise exception 'Invalid homepage order accepted' using errcode='XX000';
+ exception when raise_exception then null; end;
  perform public.finjan_studio_validate('{"videos_ar":"عنوان","header_logo_dark":"assets/images/logo-dark.webp","header_link_contact":"contact.html","header_gap":14,"header_color_dark":"#112233","header_nav_desktop":["index","videos","articles","beyond","live","about","contact"],"header_tools_phone":["search","language","theme","notifications","profile","menu"],"breaking_items":[{"ar":"تجربة","en":"Test","url":"https://example.com/a","start":"2026-12-20T10:00:00.000Z","end":"2026-12-20T12:00:00.000Z"}],"header_submenus":[{"parent":"articles","ar":"تحقيق","en":"","url":"beyond.html"}]}'::jsonb);
  begin
    perform public.finjan_studio_validate('{"header_link_contact":"javascript:alert(1)"}'::jsonb);
@@ -82,4 +106,4 @@ end $check$;
 revoke execute on function public.finjan_studio_validate(jsonb) from public,anon,authenticated;
 commit;
 `.replace('__RULES__',JSON.stringify(rules));
-fs.writeFileSync(require('path').resolve(__dirname,'../sql/finjan-studio-v9.3.sql'),sql);
+fs.writeFileSync(require('path').resolve(__dirname,'../sql/finjan-studio-v9.5.sql'),sql);

@@ -9,7 +9,7 @@ const modules=[
 const groupNames={core:t('غرفة التحرير','Workspace'),content:t('المحتوى والمكتبة','Content & library'),site:t('صفحات وهوية الموقع','Website & brand'),system:t('النظام والخدمات','System & services')};
 const name=m=>t(m[2],m[3]),editable=['visual','home','header','footer','library'];let uid='',state=null,draft={},active='dashboard',shell,work,status,visual,media,timer,queue=Promise.resolve(),busy=false,dirty=false,epoch=0,saveNotice='',saveError=false,searchResults;
 const fieldSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const displayValue=v=>v===undefined?t('الأصل','Original'):Array.isArray(v)?(v.every(x=>typeof x==='string')?v.join(' · '):v.map(x=>x.ar||x.en||'').join(' / ')||t('قائمة فارغة','Empty list')):String(v);
+const displayValue=v=>v===undefined?t('الأصل','Original'):Array.isArray(v)?(v.every(x=>typeof x==='string')?v.join(' · '):v.map(x=>x.ar||x.en||x.title||x.titleEn||x.ref||'').join(' / ')||t('قائمة فارغة','Empty list')):String(v);
 const same=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
 const settingsKey=()=> 'finjan-studio-ui-'+uid;
 function pref(){try{return JSON.parse(localStorage.getItem(settingsKey())||'{}')}catch{return {}}}
@@ -32,7 +32,7 @@ function open(id){visual?.destroy();visual=null;media?.destroy();media=null;stat
 if(id==='library'){
  heading(name(m),t('رفع وتنظيم الصور والشعارات والفيديوهات ومعاينتها.','Upload, organize and preview images, logos and videos.'));
  try{if(!window.FinjanMediaLibrary)throw Error(t('حدّث الصفحة لتحميل المكتبة.','Refresh to load library.'));
- media=window.FinjanMediaLibrary.mount({host:work,lang:en?'en':'ar',getUsage:url=>S.fields.filter(f=>draft[f.key]===url||state?.published?.[f.key]===url).map(f=>t(f.ar,f.en)+' · '+[draft[f.key]===url?t('مسودة','Draft'):'',state?.published?.[f.key]===url?t('منشور','Published'):''].filter(Boolean).join(' / '))});
+ media=window.FinjanMediaLibrary.mount({host:work,lang:en?'en':'ar',getUsage:url=>S.fields.filter(f=>JSON.stringify(draft[f.key]??'').includes(url)||JSON.stringify(state?.published?.[f.key]??'').includes(url)).map(f=>t(f.ar,f.en)+' · '+[JSON.stringify(draft[f.key]??'').includes(url)?t('مسودة','Draft'):'',JSON.stringify(state?.published?.[f.key]??'').includes(url)?t('منشور','Published'):''].filter(Boolean).join(' / '))});
  }catch(e){work.append(E('p','card',e.message))}return;
 }
 if(editable.includes(id)){
