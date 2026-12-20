@@ -33,3 +33,6 @@
 @media(max-width:1020px){.ve-layout{grid-template-columns:minmax(220px,260px) minmax(0,1fr)}}
 @media(max-width:760px){.ve-layout{grid-template-columns:1fr}.ve-browser{grid-row:1}.ve-stage{max-height:58vh;min-height:240px}.ve-fields{max-height:220px}.ve-toolbar{padding:9px;gap:6px}.ve-select-label select{max-width:130px}.ve-expanded{padding:6px}}
 .ve-frame.ve-loading{pointer-events:none}
+
+/* V9.3 structured header properties */
+.ve-list-editor{display:grid;gap:9px;min-width:0}.ve-list-rows{display:grid;gap:8px;max-height:410px;overflow:auto}.ve-list-row{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px;display:grid;gap:7px}.ve-list-head{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ve-list-head strong{font-size:12px;flex:1}.ve-list-head[draggable=true]{cursor:grab}.ve-list-head button{padding:3px 7px}.ve-list-row input,.ve-list-row select{font-size:12px;padding:7px}.ve-list-editor>.primary{font-size:12px}

@@ -12,7 +12,7 @@ const current=document.body.dataset.page;
 const icons={search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',moon:'<path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>'};
 Object.assign(icons,{close:'<path d="m6 6 12 12M18 6 6 18"/>',mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/>'});
 const icon=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`;
-const nav=pages.map(([key,label])=>`<a href="${key}.html"${key===current?' aria-current="page"':''}>${tr(label)}</a>`).join('');
+const nav=pages.map(([key,label])=>`<a data-finjan-nav="${key}" href="${key}.html"${key===current?' aria-current="page"':''}>${tr(label)}</a>`).join('');
 function storedTheme(){try{return localStorage.getItem('finjan-theme')}catch{return null}}
 let theme=finjanStudioPreviewParams?.get('studio-theme')==='light'?'light':finjanStudioPreviewParams?.get('studio-theme')==='dark'?'dark':storedTheme()==='light'?'light':'dark';
 function applyTheme(){document.documentElement.dataset.theme=theme; const b=document.querySelector('.theme-toggle'); if(b){b.innerHTML=icon(theme==='dark'?'sun':'moon');b.setAttribute('aria-label',tr(theme==='dark'?'تفعيل الوضع المضيء':'تفعيل الوضع المظلم'));b.setAttribute('aria-pressed',String(theme==='dark'))}}
@@ -25,26 +25,31 @@ const newsSettings = {
  breaking: {enabled:true, speed:50, items:[]},
  updates: {enabled:true, speed:30, items:[]}
 };
-function mountNews(host){
- const ticker=document.createElement('div'); ticker.className='news-tickers';
+function mountNews(host,override=null){
+ host._finjanNewsCleanup?.();
+ host.querySelector('.news-tickers')?.remove();
+ const ticker=document.createElement('div');ticker.className='news-tickers';
  const configs=[['breaking','عاجل','لا توجد أخبار عاجلة حاليًا'],['updates','آخر المستجدات','لا توجد مستجدات حاليًا']];
- const observers=[];
+ if(override?.order==='updates')configs.reverse();
+ const observers=[],cleanup=[];
  for(const [key,label,empty] of configs){
-  const config=newsSettings[key]; if(!config.enabled)continue;
-  const bar=document.createElement('section');bar.className='news-bar '+key;bar.setAttribute('aria-label',label);
-  const tag=document.createElement('strong');tag.className='news-label';tag.textContent=tr(label);
+  const config=override?.[key]||newsSettings[key];if(!config.enabled)continue;
+  const bar=document.createElement('section');bar.className='news-bar '+key;bar.setAttribute('aria-label',config.label||tr(label));
+  const tag=document.createElement('strong');tag.className='news-label';tag.textContent=config.label||tr(label);
   if(key==='breaking')tag.insertAdjacentHTML('beforeend','<svg class="news-pulse" viewBox="0 0 36 22" width="30" height="20" aria-hidden="true"><path d="M1 12H8L12 4L17 19L22 8L26 12H35" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-  const viewport=document.createElement('div');viewport.className='news-viewport';
-  const track=document.createElement('div');track.className='news-track';
-  const group=document.createElement('div');group.className='news-group';
+  const viewport=document.createElement('div');viewport.className='news-viewport';const track=document.createElement('div');track.className='news-track';const group=document.createElement('div');group.className='news-group';
   const items=config.items.length?config.items:[{title:tr(empty)}];
-  function populate(){group.replaceChildren();const count=Math.max(1,Math.ceil(viewport.clientWidth/Math.max(1,items.reduce((n,x)=>n+x.title.length*8+40,0)))+1);for(let i=0;i<count;i++)for(const item of items){const entry=document.createElement('span');entry.className='news-item';const first=document.createElement('b');const chars=Array.from(item.title);first.textContent=chars.shift()||'';entry.append(first,document.createTextNode(chars.join('')));const sep=document.createElement('span');sep.className='news-separator';sep.textContent='◆';sep.setAttribute('aria-hidden','true');group.append(entry,sep)}track.replaceChildren(group);const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');track.append(clone);track.style.setProperty('--duration',Math.max(1,group.getBoundingClientRect().width/config.speed)+'s')}
+  function populate(){group.replaceChildren();const count=Math.max(1,Math.min(15,Math.ceil(viewport.clientWidth/Math.max(1,items.reduce((n,x)=>n+x.title.length*8+40,0)))+1));for(let i=0;i<count;i++)for(const item of items){const entry=document.createElement(item.url?'a':'span');entry.className='news-item';if(item.url){entry.href=item.url;entry.rel='noopener noreferrer';if(i>0)entry.tabIndex=-1}const first=document.createElement('b');const chars=Array.from(item.title);first.textContent=chars.shift()||'';entry.append(first,document.createTextNode(chars.join('')));const sep=document.createElement('span');sep.className='news-separator';sep.textContent='◆';sep.setAttribute('aria-hidden','true');group.append(entry,sep)}track.replaceChildren(group);const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.inert=true;clone.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(clone);track.style.setProperty('--duration',Math.max(1,group.getBoundingClientRect().width/config.speed)+'s')}
   track.append(group);viewport.append(track);bar.append(tag,viewport);ticker.append(bar);observers.push({viewport,populate});
  }
- host.append(ticker);host.style.setProperty('--ticker-space',(ticker.children.length===2?66:ticker.children.length===1?34:0)+'px');
- for(const {viewport,populate} of observers){populate();if('ResizeObserver' in window)new ResizeObserver(populate).observe(viewport);else window.addEventListener('resize',populate);}
+ host.append(ticker);host.style.setProperty('--ticker-space',((ticker.querySelector('.breaking')?34:0)+(ticker.querySelector('.updates')?32:0))+'px');
+ for(const {viewport,populate} of observers){populate();if('ResizeObserver' in window){const ro=new ResizeObserver(populate);ro.observe(viewport);cleanup.push(()=>ro.disconnect())}else{window.addEventListener('resize',populate);cleanup.push(()=>window.removeEventListener('resize',populate))}}
  let timer;function update(moving){const away=window.scrollY>8;host.classList.toggle('news-away',away);host.classList.toggle('header-moving',moving&&away);ticker.inert=away;ticker.setAttribute('aria-hidden',String(away));}
- update(false);window.addEventListener('scroll',()=>{update(true);clearTimeout(timer);timer=setTimeout(()=>update(false),180)},{passive:true});window.addEventListener('pageshow',()=>update(false));
+ function scroll(){update(true);clearTimeout(timer);timer=setTimeout(()=>update(false),180)}
+ function pageshow(){update(false)}
+ update(false);window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('pageshow',pageshow);
+ host._finjanNewsCleanup=()=>{clearTimeout(timer);window.removeEventListener('scroll',scroll);window.removeEventListener('pageshow',pageshow);cleanup.forEach(fn=>fn())};
+ host.finjanSetNews=settings=>mountNews(host,settings);
 }
 const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').trim();
 function readProfile(){try{return JSON.parse(localStorage.getItem('finjan-local-profile')||'{}')||{}}catch{return {}}}
@@ -76,5 +81,6 @@ translateUI(document.body);if(lang==='en'){document.title=tr(pages.find(p=>p[0]=
 
 
 /* FINJAN Editorial Studio v9: additive public renderer, no legacy content replacement. */
-(()=>{const base=new URL('./',document.currentScript.src);const s=document.createElement('script');s.src=new URL('finjan-studio-schema.js?v=900',base);s.onload=()=>{const p=document.createElement('script');p.src=new URL('finjan-studio-public.js?v=920',base);document.head.append(p)};document.head.append(s)})();
+(()=>{const base=new URL('./',document.currentScript.src);const s=document.createElement('script');s.src=new URL('finjan-studio-schema.js?v=930',base);s.onload=()=>{const h=document.createElement('script');h.src=new URL('finjan-header-manager.js?v=930',base);h.onload=h.onerror=()=>{const p=document.createElement('script');p.src=new URL('finjan-studio-public.js?v=930',base);document.head.append(p)};document.head.append(h)};document.head.append(s)})();
+
 

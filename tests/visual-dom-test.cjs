@@ -6,7 +6,7 @@ class Element{
  setAttribute(k,v){this.attrs[k]=v}addEventListener(n,f){this.handlers[n]=f}dispatch(n){this.handlers[n]?.({target:this})}focus(){}scrollIntoView(){}remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)}
 }
 const body=new Element('body'),html=new Element('html');html.dataset.theme='dark';const listeners={};
-const ctx={document:{documentElement:html,createElement:t=>new Element(t)},location:{href:'https://example.test/finjan/editorial.html',origin:'https://example.test'},URL,crypto:{randomUUID:()=>String(Math.random())},setTimeout,clearTimeout,ResizeObserver:class{observe(){}disconnect(){}},console,addEventListener:(n,f)=>listeners[n]=f,removeEventListener:(n)=>delete listeners[n]};ctx.window=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
+const ctx={document:{documentElement:html,createElement:t=>new Element(t)},location:{href:'https://example.test/finjan/editorial.html',origin:'https://example.test'},URL,structuredClone,crypto:{randomUUID:()=>String(Math.random())},setTimeout,clearTimeout,ResizeObserver:class{observe(){}disconnect(){}},console,addEventListener:(n,f)=>listeners[n]=f,removeEventListener:(n)=>delete listeners[n]};ctx.window=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
 const schema=path.resolve(__dirname,'../../current/js/finjan-studio-schema.js');
 const fallback=path.resolve(__dirname,'fixtures/finjan-studio-schema.js');
 vm.runInContext(fs.readFileSync(fs.existsSync(fallback)?fallback:schema,'utf8'),ctx);vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../js/finjan-visual-editor.js'),'utf8'),ctx);

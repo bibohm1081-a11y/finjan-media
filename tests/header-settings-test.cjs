@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+require('../js/finjan-studio-schema.js');require('../js/finjan-header-manager.js');
+const S=globalThis.FinjanStudioSchema,H=globalThis.FinjanHeaderManager;
+assert.equal(S.fields.length,78);
+assert.deepEqual(S.clean({videos_ar:'عنوان',header_gap:14,header_color_dark:'#112233',header_logo_dark:'assets/images/logo-dark.webp'}),{videos_ar:'عنوان',header_logo_dark:'assets/images/logo-dark.webp',header_gap:14,header_color_dark:'#112233'});
+assert.deepEqual(S.clean({header_link_about:'javascript:alert(1)',header_logo_dark:'//bad.test/logo.png',header_color_dark:'red;position:fixed',header_gap:999,header_nav_desktop:['index'],header_tools_phone:['profile']}),{});
+assert.equal(S.safeURL('https://user:secret@example.com'),'');
+assert.equal(S.safeURL('https://example.com/article'),'https://example.com/article');
+const order=[...S.NAV].reverse(),tools=[...S.TOOLS].reverse();assert.deepEqual(S.clean({header_nav_phone:order,header_tools_desktop:tools}),{header_tools_desktop:tools,header_nav_phone:order});
+const rows=[{ar:'منشور الآن',en:'Now',url:'articles.html',start:'2026-12-20T10:00:00.000Z',end:'2026-12-20T12:00:00.000Z'},{ar:'مجدول',en:'Scheduled',url:'',start:'2026-12-20T13:00:00.000Z',end:''}];
+const data=S.clean({breaking_items:rows,breaking_speed:80,updates_hide:true,header_ticker_order:'updates'});
+let config=H.tickerConfig(data,'en',Date.parse('2026-12-20T11:00:00Z'));assert.deepEqual(config.breaking.items,[{title:'Now',url:'articles.html'}]);assert.equal(config.breaking.speed,80);assert.equal(config.updates.enabled,false);assert.equal(config.order,'updates');
+config=H.tickerConfig(data,'ar',Date.parse('2026-12-20T13:00:00Z'));assert.deepEqual(config.breaking.items,[{title:'مجدول',url:''}]);
+assert.deepEqual(S.clean({breaking_items:[{ar:'wrong',url:'javascript:alert(1)'}]}),{});assert.deepEqual(S.clean({breaking_items:[{ar:'wrong',start:'2026-12-20T13:00:00.000Z',end:'2026-12-20T12:00:00.000Z'}]}),{});
+assert.deepEqual(S.clean({header_submenus:[{parent:'articles',ar:'تحقيقات',en:'',url:'beyond.html'}]}),{header_submenus:[{parent:'articles',ar:'تحقيقات',en:'',url:'beyond.html'}]});
+assert.equal(H.screen(1440),'desktop');assert.equal(H.screen(768),'tablet');assert.equal(H.screen(390),'phone');
+const sql=require('fs').readFileSync(require('path').join(__dirname,'../sql/finjan-studio-v9.3.sql'),'utf8');const rules=JSON.parse(sql.match(/rules constant jsonb := '(.*?)'::jsonb/)[1]);assert.deepEqual(Object.keys(rules).sort(),S.fields.map(f=>f.key).sort());
+console.log('PASS: V9.1 fields preserved, header allowlist parity, strict URLs, colors, sizes, order, schedule boundaries and submenus.');
