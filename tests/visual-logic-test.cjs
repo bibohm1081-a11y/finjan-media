@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+require('../js/finjan-visual-editor.js');
+const V=globalThis.FinjanVisualEditor;
+assert.equal(V.safePage('https://evil.example'), 'index.html');
+assert.equal(V.safePage('contact.html'), 'contact.html');
+assert.equal(V.safePage('editorial.html'), 'index.html');
+assert.equal(V.moduleForPage('home','about.html'), 'header');
+assert.equal(V.moduleForPage('footer','about.html'), 'footer');
+assert.deepEqual(V.viewport('desktop',720,true),{width:1440,height:900,scale:.5,displayWidth:720,displayHeight:450});
+assert.deepEqual(V.viewport('phone',600,true),{width:390,height:844,scale:1,displayWidth:390,displayHeight:844});
+assert.deepEqual(V.viewport('tablet',400,false),{width:768,height:1024,scale:1,displayWidth:768,displayHeight:1024});
+console.log('PASS: allowed pages, module selection, real iframe sizes/fit/100%.');
