@@ -72,6 +72,17 @@ for(const [g,k,ar,en] of [['hero','pause','إيقاف التنقل التلقا�
 for(const [g,k,ar,en] of [['hero','bg','خلفية العرض','Hero background'],['hero','ink','لون عنوان العرض','Hero title color'],['hero','accent','لون التمييز','Hero accent'],['archive','bg','خلفية الأرشيف','Archive background'],['videos','accent','لون تمييز الفيديوهات','Video accent'],['articles','accent','لون تمييز المقالات','Article accent']])home('home_'+g+'_'+k,ar,en,'color',HS[g],{group:g});
 home('home_hero_effect','حركة الانتقال بين الشرائح','Slide transition','choice',HS.hero,{group:'hero',options:[['zoom-fade','تقريب وتلاشي','Zoom fade'],['fade','تلاشي','Fade'],['slide-fade','انزلاق','Slide'],['none','بدون حركة','None']],default:'zoom-fade'});
 for(const [g,sel] of Object.entries(HS))home('home_'+g+'_space','المسافة بعد القسم','Space after section','number',sel,{group:g,min:0,max:100,default:24});
+for(const [g,sel] of Object.entries(HS)){
+ home('home_'+g+'_font','نوع الخط','Font family','choice',sel,{group:g,options:[['inherit','خط الموقع','Site font'],['Cairo','Cairo','Cairo'],['Tahoma','Tahoma','Tahoma'],['Arial','Arial','Arial'],['IBM Plex Sans Arabic','IBM Plex Sans Arabic','IBM Plex Sans Arabic']],default:'inherit'});
+ home('home_'+g+'_align','محاذاة النص','Text alignment','choice',sel,{group:g,options:[['start','البداية','Start'],['center','الوسط','Center'],['end','النهاية','End']],default:'start'});
+ home('home_'+g+'_text_color','لون العنوان','Title color','color',sel,{group:g});
+ home('home_'+g+'_desc_color','لون الوصف','Description color','color',sel,{group:g});
+ home('home_'+g+'_desc_size','حجم الوصف','Description size','number',sel,{group:g,min:12,max:36,default:16});
+ if(g==='videos'||g==='articles')home('home_'+g+'_heading_size','حجم عنوان البطاقة','Card title size','number',sel,{group:g,min:14,max:48,default:24});
+ home('home_'+g+'_no_label','إخفاء التصنيف أو الشارة','Hide category or label','bool',sel,{group:g});
+}
+home('home_hero_no_samples','إخفاء الشرائح النموذجية','Hide sample slides','bool',HS.hero,{group:'hero'});
+home('home_archive_no_samples','إخفاء المادة النموذجية','Hide sample archive','bool',HS.archive,{group:'archive'});
 const HOME_ROW_KEYS=['ref','type','title','titleEn','description','descriptionEn','category','categoryEn','image','video','href','seconds','fit','sample'];
 function homeRows(v){if(!Array.isArray(v)||v.length>12)return undefined;const out=[];for(const r of v){if(!r||typeof r!=='object'||Array.isArray(r))return undefined;const q={};for(const k of HOME_ROW_KEYS){if(typeof r[k]!=='string')return undefined;q[k]=r[k].trim();}if(!/^[A-Za-z0-9_-]{0,80}$/.test(q.ref)||!['image','video','short','article'].includes(q.type)||!['cover','contain'].includes(q.fit)||!['yes','no'].includes(q.sample)||!/^([1-9]|[1-5][0-9]|60)$/.test(q.seconds))return undefined;
  if((!q.title&&!q.titleEn&&!q.ref)||[q.title,q.titleEn,q.category,q.categoryEn].some(x=>x.length>160)||[q.description,q.descriptionEn].some(x=>x.length>500))return undefined;

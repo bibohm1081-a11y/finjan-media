@@ -1,6 +1,6 @@
 const fs=require('fs');require('../js/finjan-studio-schema.js');const rules={};
 for(const f of FinjanStudioSchema.fields){rules[f.key]={type:f.type,...(f.type==='number'?{min:f.min,max:f.max}:{}),...(f.type==='choice'?{options:f.options.map(x=>x[0])}:{}),...(f.logo?{logo:true}:{})}}
-const sql=String.raw`-- FINJAN V9.5: expand the existing server-side allowlist; no content/table changes.
+const sql=String.raw`-- FINJAN V9.6: expand the existing server-side allowlist; no content/table changes.
 begin;
 do $$ begin
  if to_regprocedure('public.finjan_studio_validate(jsonb)') is null then raise exception 'V9.1 must be installed first'; end if;
@@ -106,4 +106,4 @@ end $check$;
 revoke execute on function public.finjan_studio_validate(jsonb) from public,anon,authenticated;
 commit;
 `.replace('__RULES__',JSON.stringify(rules));
-fs.writeFileSync(require('path').resolve(__dirname,'../sql/finjan-studio-v9.5.sql'),sql);
+fs.writeFileSync(require('path').resolve(__dirname,'../sql/finjan-studio-v9.6-settings.sql'),sql);

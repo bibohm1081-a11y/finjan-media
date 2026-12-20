@@ -1,0 +1,1 @@
+window.FINJAN_VIDEO_CENTER = {};
