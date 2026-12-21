@@ -6,7 +6,7 @@ const style=document.createElement('style');style.textContent='[data-finjan-stud
 const emit=(type,extra={})=>{if(isPreview)parent.postMessage({type,token,...extra},location.origin)};
 function apply(){
  queued=false;const lang=document.documentElement.lang==='en'?'en':'ar';if(theme&&document.documentElement.dataset.theme!==theme)document.documentElement.dataset.theme=theme;
- try{window.FinjanHomeManager?.apply(current)}catch(e){console.warn('Finjan homepage settings unavailable',e)}
+ let errors={};if(document.body.dataset.page==='index'){try{if(!window.FinjanHomeManager)errors.home='renderer unavailable';else{window.FinjanHomeManager.apply(current);errors=window.FinjanHomeManager.errors?.()||{}}}catch(e){errors.home=e.message||'render failed';console.warn('Finjan homepage settings unavailable',e)}}
  const inventory={};let selectedNode=null;const priority=new WeakMap();try{window.FinjanHeaderManager?.apply(current,lang,document.documentElement.dataset.theme==='light'?'light':'dark')}catch(e){console.warn('Finjan header settings unavailable',e)}
  if(isPreview){document.querySelectorAll('[data-fs-pick],[data-fs-selected]').forEach(n=>{n.removeAttribute('data-fs-pick');n.removeAttribute('data-fs-selected')})}
  for(const f of S.fields){
@@ -27,7 +27,7 @@ function apply(){
   if(isPreview){const n=nodes[0];inventory[f.key]={count:nodes.length,visible:!!n&&n.getClientRects().length>0,original:f.type==='text'&&n?(original.get(n)?.text||'').slice(0,500):null}}
  }
  if(scrollKey){if(selectedNode&&selected===scrollKey&&selectedNode.getClientRects().length)selectedNode.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'});scrollKey=''}
- if(isPreview){const json=JSON.stringify(inventory);if(json!==lastInventory){lastInventory=json;emit('finjan-studio-inventory',{fields:inventory,lang,page:document.body.dataset.page||''})}}
+ if(isPreview){const json=JSON.stringify({inventory,errors});if(json!==lastInventory){lastInventory=json;emit('finjan-studio-inventory',{fields:inventory,errors,lang,page:document.body.dataset.page||''})}}
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(apply)}}
 function set(data){current=S.clean(data);schedule()}
