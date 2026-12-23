@@ -1,8 +1,8 @@
-فنجان V9.7.5 — أدوات الصور والجداول والأشكال (استكمال الدفعة الثانية)
-التثبيت: استبدل editorial.html وarticle.html في جذر المستودع؛ ارفع الملفات الثلاثة في js والملفين في css إلى المجلدات المناظرة. هذا تحديث فوق V9.7.4 الموجود بالفعل. لا يحتاج SQL. انتظر GitHub Pages ثم Ctrl+F5.
-- الجداول: انقر خلية البداية، اختر دمج خلايا ثم حدد عدد الصفوف والأعمدة. لا يسمح بدمج يعبر رأس الجدول إلى المتن أو يتداخل مع دمج قائم. تحفظ جميع القيم الأصلية؛ عند دمج خلايا متعددة تظهر قيمها معًا في المقال المنشور ويظل تحرير خلية البداية متاحًا. تقسيم الخلية يعيد مواضع البيانات الأصلية. قبل إضافة/حذف صف أو عمود قسّم الدمج الموجود.
-- الصور: اختر قص وتدوير، وحدد نسبة الإطار وزاوية التدوير والتكبير وموضع القص والعرض. التغييرات غير هدّامة، تطبق في محرر المقال وصفحة القراءة؛ تبقى الصورة الأصلية في المكتبة وفي نافذة تكبير الصورة. عند تدوير صورة بنسبة أصلية مع القص يستخدم إطار 4:3 افتراضيًا. التحكم في الموضع يعمل حسب مساحة القص. استعادة الأصل تزيل تأثيرات العرض.
-- الأشكال: من إدراج > شكل، اختر مستطيلًا أو دائرة أو مثلثًا أو سهمًا أو خطًا أو مربع نص. غيّر اللون والحدود والحجم والمحاذاة وأضف نصًا عربيًا وإنجليزيًا اختياريًا. استخدم زر تحريك المقطع لتعديل ترتيب الشكل.
-- لا تنشر التغييرات تلقائيًا. احفظ المسودة ثم عاين واعتمد النشر. لم نغير مخطط قاعدة البيانات؛ بيانات العرض تُحفظ في الحقول النصية القائمة مع الحفاظ على البيانات الأصلية. الأشكال تنفذ ضمن بنية المقاطع الحالية وليست محرر رسوم حر.
-- الاختبار: فحص صياغة JavaScript، محاكاة تفاعل الواجهة (دمج/تقسيم، تدوير، إدراج شكل)، محاكاة عرض صفحة القراءة، اختبار توافق نموذج المقال وحفاظ الخلايا والصورة الأصلية. لم ينفذ اختبار متصفح حي أو Supabase الفعلي في هذه البيئة. اختبر المعاينة والحفظ على مقال تجريبي قبل تعديل المواد المنشورة.
-- المرحلة التالية: نظام الصفحات الفعلي، رؤوس وتذييلات، ترقيم وفواصل، مع مراجعة حدود المرحلة الثانية. لم يكتمل نقل المحرر إلى TipTap أو دعم الرسم الحر والمتعدد المستويات.
+Finjan Desk 9.7.6 — first redesign build (review candidate)
+- Replaces the writing workspace, not the article database. No SQL changes.
+- Upload files at their corresponding locations in the existing site. Preserve other site files; do not delete anything.
+- Includes V9.7.5 reader and element support to preserve recent table/image/shape features.
+- Page sheets group complete existing article blocks; long individual blocks can extend beyond A4. Continuous line-level pagination and a unified rich-editor engine remain future work.
+- Layout preference is device-local. The article publishing schema and save callback remain unchanged.
+- Not migrated to React/Next/TipTap; requires a separate migration stage with compatibility and data tests.
+- Drawing, mail merge, review comments/change tracking, real editable rulers and advanced features not yet implemented. Browser rendering validation unavailable in the build environment; review the standalone preview before installing, then test the logged-in site on a draft.
