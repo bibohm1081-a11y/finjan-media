@@ -1,0 +1,8 @@
+(()=>{'use strict';
+const M=window.FinjanLiveModel,R=window.FinjanLive;if(!M||!R?.apply)return;const q=new URLSearchParams(location.search),token=q.get('finjan-live-token'),preview=q.get('finjan-live-preview')==='1'&&parent!==window&&!!token;
+function apply(c,simulation=''){if(!c||M.check(c))return;const data=preview&&['scheduled','live','replay','normal'].includes(simulation)?M.demo(c,simulation):c;window.FINJAN_LIVE=data;R.apply(!preview&&document.body?.dataset.page==='index'&&window.FinjanHomeLiveHidden?{...data,state:'normal'}:data)}
+if(preview){const note=document.createElement('p');note.textContent='معاينة المسودة الخاصة — الروابط معطلة / Private draft preview';note.style.cssText='padding:8px;text-align:center;color:#f0e2cf;background:#39291c';document.getElementById('finjan-live-hero')?.before(note);document.addEventListener('click',e=>{if(e.target.closest?.('a'))e.preventDefault()},true);window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='finjan-live-draft'&&e.data.token===token)apply(e.data.data,e.data.simulation)});parent.postMessage({type:'finjan-live-ready',token},location.origin);return}
+if(q.get('livePreview')==='1')return; // preserve the existing explicit demo page
+async function refresh(){try{const A=window.FinjanAuth;if(!A)return;await A.ready;const {data,error}=await A.client.rpc('finjan_live_public');if(!error&&data&&JSON.stringify(data)!==JSON.stringify(window.FINJAN_LIVE))apply(data)}catch{}}
+(async()=>{for(let i=0;i<100&&!window.FinjanAuth;i++)await new Promise(r=>setTimeout(r,150));await refresh();setInterval(refresh,30000)})();
+})();
