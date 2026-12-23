@@ -381,3 +381,23 @@
 .pd-layout.pd-expanded>.acm-work,.pd-layout.pd-expanded>.vcm-body,.pd-layout.pd-expanded>.beyond-work{display:none!important}
 @media(max-width:1020px){.pd-layout{grid-template-columns:minmax(220px,260px) minmax(0,1fr)}}
 @media(max-width:760px){.pd-layout{grid-template-columns:1fr}.pd-layout>.vcm-preview{order:2;position:static;grid-row:auto}.pd-layout>.acm-work,.pd-layout>.vcm-body,.pd-layout>.beyond-work{order:3;max-height:none}}
+
+/* V9.9.4 — investigation library only */
+.bl-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 14px}.bl-heading h2{font-size:22px;margin:0 0 4px}.bl-heading .muted{margin:0;font-size:13px}
+.bl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-bottom:14px}
+.bl-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:normal;min-width:0;font-size:12px;padding:8px 10px}.bl-action svg{width:17px;height:17px;flex:none}
+.bl-stat{min-height:75px;flex-wrap:wrap;justify-content:flex-start;text-align:start;background:var(--card);border:1px solid var(--line);padding:12px}.bl-stat strong{flex:0 0 100%;font-size:24px;line-height:1.1;color:var(--gold)}
+.bl-active{background:color-mix(in srgb,var(--gold) 12%,var(--side));color:var(--gold);border-color:var(--gold)}
+.bl-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--side);padding:12px;border:1px solid var(--line);border-radius:12px}
+.bl-tools input{flex:1 1 235px;width:auto;min-width:0}.bl-tools select{width:auto;max-width:100%;flex:0 1 auto;font-size:12px}.bl-views{display:flex;gap:4px}
+.bl-results{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;min-height:42px;font-size:12px}.bl-results .bl-action{padding:4px 8px}
+.bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:13px;align-items:stretch}
+.bl-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);background:var(--card);border-radius:12px}
+.bl-cover{aspect-ratio:16/9;overflow:hidden;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:var(--side);color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}
+.bl-cover img{width:100%;height:100%;object-fit:cover;display:block}.bl-cover svg{width:32px;height:32px;opacity:.65}
+.bl-info{padding:14px;flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.bl-info h3{font-size:17px;line-height:1.55;margin:0;overflow-wrap:anywhere}.bl-info p{margin:0}
+.bl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.bl-badge{padding:3px 8px;border:1px solid var(--line);border-radius:6px;font-size:11px;font-weight:600;color:var(--muted)}.bl-live{color:#74be94}.bl-ready,.bl-modified{color:var(--gold)}.bl-category{color:var(--muted);font-size:11px;overflow-wrap:anywhere}.bl-description{font-size:13px;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.bl-details{font-size:12px;color:var(--muted);margin-top:auto!important}.bl-warning{font-size:12px;color:var(--gold);line-height:1.55}
+.bl-card-actions{display:flex;flex-wrap:wrap;gap:5px;padding:10px 12px;border-top:1px solid var(--line)}.bl-card-actions .bl-action{flex:1 1 auto}
+.bl-empty{grid-column:1/-1;text-align:center;padding:34px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.bl-empty h3{margin-bottom:12px}
+.bl-list{grid-template-columns:1fr}.bl-list .bl-card{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) minmax(130px,200px);align-items:center}.bl-list .bl-cover{margin:12px;border:0;border-radius:8px}.bl-list .bl-card-actions{border-top:0;border-inline-start:1px solid var(--line);align-content:center;align-self:stretch;justify-content:center}
+@media(max-width:680px){.bl-list .bl-card{grid-template-columns:96px minmax(0,1fr)}.bl-list .bl-card-actions{grid-column:1/-1;border-inline-start:0;border-top:1px solid var(--line)}.bl-list .bl-cover{margin:8px}.bl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bl-tools select{flex:1}.bl-views{width:100%}.bl-views button{flex:1}}
