@@ -1,12 +1,9 @@
-Finjan V9.8.2 — Publication safety and regression review
-Prerequisite: V9.8.1 (including its SQL migration and site files).
-No new SQL. Upload only editorial.html, css/finjan-studio.css and js/finjan-article-editor.js to matching paths. Keep all other files. Ctrl+F5 after deployment.
-Changes:
-- The publication review compares the saved candidate to the previous published release. It shows eligible article counts for homepage, featured area and listing before/after (prior to display filters/order), and lists removed public articles and placement removals.
-- Removing content or emptying a previously populated section requires explicit acknowledgment. Intentional unpublishing is still possible. Cancel leaves the public release unchanged.
-- Publication is tied to the reviewed revision and snapshot. A changed draft requires another review; concurrent server revisions still use the existing CAS check.
-- After publication, compare the public catalog RPC response against the expected public records and settings. If verification fails after successful publication, the status distinguishes the two. This does not substitute for checking the live page layout or CDN.
-- When a server draft is null but a published version exists, initialize from the published version rather than replacing it with static seed data.
-- No changes to previously published content, permissions, storage or database schema.
-Tests on local files: JS syntax; release safety/acknowledgment/cancel, private exclusion, public endpoint verification and failed verification; existing autosave/recovery/revision-conflict regressions; local review and layout/grouping, document IO actual DOCX package generation, article renderer and team UI tests. RPC and UI DOM tests use simulated server/state. Chromium launch was attempted but its installed executable is missing. Actual Supabase and authenticated site were not tested.
-Post-deployment checklist: open article editor, edit a single article, save; refresh and verify the edit; compare published and draft previews; review publication and ensure unaffected articles remain; cancel; publish when ready; open homepage, listing, article in a private window; verify account authorization using a delegated account and revocation in a separate session.
+Finjan V9.8.3 — Final article library organization
+Requires the V9.8.2 update and earlier database setup. No new SQL.
+Upload only editorial.html, css/finjan-studio.css, and js/finjan-article-editor.js to matching paths. Preserve all other files; refresh after deployment.
+- Status shortcuts: all, drafts, ready to publish, published, unpublished changes, archive, samples, and device-local favorites.
+- Search bilingual titles, authors, categories, keywords and introductions. Category filter, date/title/author sorting, card/list views.
+- Duplicate a record into an independent draft, archive with confirmation, restore an archive to draft, remove archived records only with explicit confirmation and successful device-local recovery copy. A failed local backup blocks removal. Removing clears references in draft design settings only. Existing published releases are unaffected until publication is approved. Local recovery copies remain until manually removed; download them independently. Local trash and favorites are device/account-local, not shared server data.
+- The "Mark ready and save" action validates a candidate copy before mutating the live draft. Empty paragraphs are excluded only after explicit confirmation.
+- Previous V9.8.2 publication safety, recovery and revision guards preserved. Status counts reflect records in the current editable catalog; publication state is determined from the last published snapshot. Separate editorial review roles/workflow states have not been added to the database.
+- Tests: JavaScript syntax, mocked RPC and UI DOM library browsing, bilingual search, independent duplication, archive, backup-failure cancellation, deletion and recovery, preservation of published data, and publication-review regression. Actual live database/site testing is still needed.
