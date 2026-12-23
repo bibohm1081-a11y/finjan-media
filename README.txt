@@ -1,8 +1,7 @@
-Finjan Desk 9.7.6 — first redesign build (review candidate)
-- Replaces the writing workspace, not the article database. No SQL changes.
-- Upload files at their corresponding locations in the existing site. Preserve other site files; do not delete anything.
-- Includes V9.7.5 reader and element support to preserve recent table/image/shape features.
-- Page sheets group complete existing article blocks; long individual blocks can extend beyond A4. Continuous line-level pagination and a unified rich-editor engine remain future work.
-- Layout preference is device-local. The article publishing schema and save callback remain unchanged.
-- Not migrated to React/Next/TipTap; requires a separate migration stage with compatibility and data tests.
-- Drawing, mail merge, review comments/change tracking, real editable rulers and advanced features not yet implemented. Browser rendering validation unavailable in the build environment; review the standalone preview before installing, then test the logged-in site on a draft.
+Finjan Desk V9.7.7 — document layout and page navigation
+Upload the files in their matching directories on the existing Finjan site.
+No SQL changes. Use with the previous V9.7.x article catalog and rich editor.
+This cumulative patch includes V9.7.5 element and article reader assets and V9.7.6 desktop design.
+New: draggable margin handles, keyboard arrows on margin handles, three margin presets, manual page breaks before the selected block, header and footer text, start page numbering, page navigation, current page in status bar, fit page, and full-width view.
+All page layout settings are device-local, not saved into the published article. Manual breaks use local content anchors and may require reapplying after external article edits or undoing changes. Pagination keeps blocks intact; long blocks can exceed a page (dashed outline). Continuous line-level pagination, printing/export and collaborative review are not part of this update.
+JavaScript syntax and DOM simulation tests passed. Verify in a logged-in browser with a draft article before publishing.

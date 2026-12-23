@@ -271,3 +271,24 @@
 .faw-desktop .faw-notice{position:fixed;bottom:34px;left:12px;z-index:20;background:#245c78;color:white;padding:8px 12px;border-radius:3px;max-width:420px;pointer-events:none}
 .faw-desktop dialog{color:#333;background:#fafafa;border:1px solid #bbb;border-radius:4px}.faw-desktop dialog input,.faw-desktop dialog select{background:white;color:#333}.faw-desktop dialog button.primary{background:#245c78;color:white}.faw-desktop .faw-table-picker button.faw-grid-on{background:#9ec5d9;border-color:#245c78}
 @media(max-width:800px){.faw-desktop .faw-top{grid-template-columns:auto 1fr auto;gap:4px}.faw-desktop .faw-document-title .faw-save-state{display:none}.faw-desktop .faw-workspace-body{grid-template-columns:180px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.faw-desktop .faw-window>button:nth-child(2){display:none}.faw-desktop .faw-foot{gap:8px}.faw-desktop .faw-foot>span:nth-child(3){display:none}}
+
+/* 9.7.7 — local document layout, ruler handles and page navigation */
+.faw-desktop .faw-ruler-h{margin-left:calc(25px + 2mm);background-color:#fff;overflow:visible}
+.faw-desktop .faw-ruler-v{background-color:#fff;overflow:visible}
+.faw-desktop .faw-margin-handle{position:absolute;z-index:7;min-height:0!important;width:13px;height:13px;padding:0!important;border:1px solid #7297ac!important;background:#dceaf1!important;border-radius:1px!important;touch-action:none;box-shadow:0 1px 2px #0002}
+.faw-desktop .faw-margin-handle:focus-visible{outline:2px solid #245c78;outline-offset:2px}
+.faw-desktop .faw-ruler-h .faw-margin-handle{bottom:0;transform:translateX(-50%);cursor:ew-resize;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+.faw-desktop .faw-ruler-v .faw-margin-handle{right:0;transform:translateY(-50%);cursor:ns-resize;clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%)}
+.faw-desktop .faw-page{scroll-margin-top:45px}
+.faw-desktop .faw-page::before,.faw-desktop .faw-page::after{position:absolute;left:var(--doc-left);right:var(--doc-right);text-align:center;font:10px Arial,Tahoma,sans-serif;color:#69737b;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;pointer-events:none;line-height:13px}
+.faw-desktop .faw-page::before{content:attr(data-header);top:calc(var(--doc-top) / 2 - 7px)}
+.faw-desktop .faw-page::after{content:attr(data-footer);bottom:calc(var(--doc-bottom) / 2 - 7px)}
+.faw-desktop .faw-page[data-overflow="true"]{outline:1px dashed #b98f62;outline-offset:-1px}
+.faw-desktop .faw-row[data-page-break="true"]::before{content:"فاصل صفحة";position:absolute;right:0;top:-20px;color:#527a91;font:9px Arial,sans-serif;pointer-events:none}
+.faw-desktop.faw-wide .faw-row[data-page-break="true"]::before,.faw-desktop.faw-reading .faw-row[data-page-break="true"]::before{display:none}
+.faw-desktop .faw-nav-modes{display:flex;gap:5px;margin-bottom:12px;clear:both}
+.faw-desktop .faw-nav-modes button{flex:1;font-size:11px;padding:5px}
+.faw-desktop .faw-page-link[aria-current="true"]{color:#163e55;background:#dcebf2;border-color:#9ab9cc}
+.faw-desktop .faw-page-status{display:flex;gap:3px;align-items:center;direction:rtl}
+.faw-desktop .faw-page-status button{min-height:20px;height:20px;padding:0 5px;font-size:11px;border:0;background:transparent}
+.faw-desktop .faw-page-status button:hover{background:#dcebf2}
