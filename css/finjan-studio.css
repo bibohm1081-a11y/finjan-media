@@ -339,3 +339,10 @@
 .faw-desktop .faw-top .faw-command-icon{width:15px;height:15px;flex-basis:15px}
 .faw-desktop .faw-ribbon>.faw-panel .faw-tool-line,.faw-desktop .faw-insert .faw-tool-line{flex-wrap:nowrap;align-items:center;overflow:visible;max-width:none}
 .faw-desktop .faw-panel .faw-tool-group,.faw-desktop .faw-insert .faw-tool-group{min-width:max-content}
+
+/* V9.8.0 — direct, non-destructive image resize */
+.faw-desktop .faw-image-frame{position:relative}
+.faw-desktop .faw-image-resize-handle{position:absolute;bottom:3px;right:3px;width:25px;height:25px;min-height:25px;display:flex;align-items:center;justify-content:center;border:1px solid #245c78!important;background:#fff!important;color:#245c78!important;font-size:17px!important;cursor:nwse-resize;touch-action:none;z-index:4;padding:0!important;opacity:0;transition:opacity 120ms}
+.faw-desktop .faw-inline-image:hover .faw-image-resize-handle,.faw-desktop .faw-inline-image:focus-within .faw-image-resize-handle{opacity:1}
+.faw-desktop .faw-image-resize-handle:focus-visible{opacity:1;outline:2px solid #245c78;outline-offset:1px}
+.faw-desktop.faw-reading .faw-image-resize-handle{display:none}
