@@ -5,10 +5,31 @@ const DraftHistory={
  collect(items,before,after,revision,same){const old=new Map((before?.records||[]).map(x=>[x.id,x])),next=new Map((after?.records||[]).map(x=>[x.id,x])),now=Date.now(),add=[];function append(record,time,rev){if(!record||[...items,...add].some(x=>x.record?.id===record.id&&same(x.record,record)))return;add.push({time,revision:rev,record:structuredClone(record)})}for(const id of new Set([...old.keys(),...next.keys()])){const a=old.get(id),b=next.get(id);if(!same(a,b)){append(a,now-1,Math.max(0,revision-1));append(b,now,revision)}}return DraftHistory.cap([...add,...items])}
 };
 window.FinjanDraftHistory=DraftHistory;
+// Compare the release that visitors currently see with the proposed one.
+const ReleaseReview={
+ publicData(c){return c?{settings:c.settings,records:c.records.filter(r=>r.status==='published'||r.status==='sample'&&c.settings.showSamples)}:null},
+ placements(c,original){
+  if(!c)return {home:[],hero:[],library:[]};
+  let records=this.publicData(c).records;
+  if(!records.length&&c.settings.showSamples)records=(original?.records||[]).filter(r=>r.status==='sample');
+  return {home:records.filter(r=>r.home),hero:c.settings.heroEnabled?records.filter(r=>r.hero):[],library:records.filter(r=>r.library)};
+ },
+ compare(before,after,original){
+  const previous=this.placements(before,original),next=this.placements(after,original),changes=[];
+  for(const key of ['home','hero','library']){
+   const old=previous[key],now=next[key],oldIds=new Set(old.map(r=>r.id)),newIds=new Set(now.map(r=>r.id));
+   changes.push({key,before:old.length,after:now.length,removed:old.filter(r=>!newIds.has(r.id)),added:now.filter(r=>!oldIds.has(r.id))});
+  }
+  const formerly=this.publicData(before)?.records||[],future=this.publicData(after)?.records||[],futureIds=new Set(future.map(r=>r.id));
+  const hidden=formerly.filter(r=>!futureIds.has(r.id));
+  return {changes,hidden,risk:!!hidden.length||changes.some(x=>x.removed.length||x.after===0&&x.before>0)||!next.home.length&&!next.library.length};
+ }
+};
+window.FinjanReleaseReview=ReleaseReview;
 function mount(o){const C=window.FinjanArticleCatalog,A=window.FinjanAuth,t=(a,b)=>o.lang==='en'?b:a,user=A.user.id;
  const root=E('section','vcm-root acm-root'),bar=E('div','vcm-bar'),nav=E('nav','vcm-navigation'),status=E('p','status'),metric=E('p','muted'),work=E('div','acm-work'),preview=E('div','vcm-preview'),frame=E('iframe'),pvbar=E('div','vcm-bar');
  let data,server,dirty=false,busy=false,closed=false,tab='library',part='basic',selected='',blockIndex=0,q='',filter='',timer,token='',ready=false,picker,previewKind='article',previewVersion='draft',nextPreview='',previewSize='100%',sidePreview=false,advancedWriting=false;
- let autoTimer,autoRetry=0,autoHold=false,autoEnabled=true,saving=null,saveLabel='',restoredKey=null;
+ let reviewOpen=false,activeReviewDialog=null,autoTimer,autoRetry=0,autoHold=false,autoEnabled=true,saving=null,saveLabel='',restoredKey=null;
  const labels={draft:t('مسودة','Draft'),published:t('جاهز للنشر','Ready'),archived:t('مؤرشف','Archived'),sample:t('نموذج توضيحي','Illustrative sample')};
  const blockLabels={paragraph:t('فقرة','Paragraph'),heading:t('عنوان فرعي','Heading'),quote:t('اقتباس','Quote'),list:t('قائمة','List'),image:t('صورة','Image'),video:t('فيديو','Video'),number:t('رقم وإحصائية','Number'),table:t('جدول','Table'),chart:t('رسم بياني','Chart'),context:t('صندوق سياق','Context'),link:t('رابط','Link'),document:t('وثيقة','Document'),divider:t('فاصل','Divider')};
  const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x,same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
@@ -35,7 +56,7 @@ function mount(o){const C=window.FinjanArticleCatalog,A=window.FinjanAuth,t=(a,b
  function scheduleAuto(delay=2500){clearTimeout(autoTimer);if(!autoEnabled||!dirty||!data||!server||closed||autoHold)return;if(window.navigator?.onLine===false){saveLabel=t('دون اتصال — نسخة محلية','Offline — local copy');sync();return}autoTimer=setTimeout(()=>{if(busy){scheduleAuto(1500);return}save(true).catch(()=>{})},delay)}
  function toggleAuto(){autoEnabled=!autoEnabled;try{localStorage.setItem(preferenceKey,autoEnabled?'on':'off')}catch{}clearTimeout(autoTimer);if(autoEnabled)scheduleAuto();sync()}
  function mark(){dirty=true;saveLabel=autoHold?t('تعارض إصدارات — توقف الحفظ','Revision conflict — saving paused'):t('تعديلات غير محفوظة','Unsaved changes');sync();msg(t('تعديلات غير محفوظة؛ تظهر في المعاينة عند صلاحية البيانات.','Unsaved edits; valid values are previewed.'));clearTimeout(timer);timer=setTimeout(send,220);clearTimeout(recoveryTimer);recoveryTimer=setTimeout(()=>{if(checkpoint()&&dirty&&!busy){saveLabel=autoHold?t('تعارض إصدارات — محفوظ محليًا','Revision conflict — local backup saved'):t('نسخة محلية محفوظة — بانتظار الخادم','Local backup saved — waiting for server');sync()}},300);scheduleAuto()}
- async function refreshServer(){if(busy)return;if(dirty){const ok=checkpoint();if(!ok){msg(t('تعذر إنشاء نسخة محلية؛ نزّل النسخة الحالية قبل تحديث الخادم.','Local backup failed; download current work before reloading.'),true);return}if(!confirm(t('تحميل أحدث مسودة من الخادم؟ ستبقى تعديلاتك الحالية في نسخة استرداد مستقلة.','Load the latest server draft? Current edits will remain in a separate recovery copy.')))return}clearTimeout(autoTimer);busy=true;sync();try{const latest=await rpc('finjan_article_catalog_read');server=latest;data=structuredClone(server.draft??C.seed());recoveryKey=recoveryPrefix+crypto.randomUUID();restoredKey=null;dirty=false;autoHold=false;saveLabel=t('تم تحميل أحدث مسودة','Latest draft loaded');selected='';busy=false;go('library');msg(t('تم تحميل أحدث مسودة؛ راجع نسخ الاسترداد قبل استعادة أي تعديل سابق.','Latest draft loaded; review recovery copies before restoring older work.'))}catch(e){msg(e.message,true)}finally{busy=false;sync()}}
+ async function refreshServer(){if(busy)return;if(dirty){const ok=checkpoint();if(!ok){msg(t('تعذر إنشاء نسخة محلية؛ نزّل النسخة الحالية قبل تحديث الخادم.','Local backup failed; download current work before reloading.'),true);return}if(!confirm(t('تحميل أحدث مسودة من الخادم؟ ستبقى تعديلاتك الحالية في نسخة استرداد مستقلة.','Load the latest server draft? Current edits will remain in a separate recovery copy.')))return}clearTimeout(autoTimer);busy=true;sync();try{const latest=await rpc('finjan_article_catalog_read');server=latest;data=structuredClone(server.draft??server.published??C.seed());recoveryKey=recoveryPrefix+crypto.randomUUID();restoredKey=null;dirty=false;autoHold=false;saveLabel=t('تم تحميل أحدث مسودة','Latest draft loaded');selected='';busy=false;go('library');msg(t('تم تحميل أحدث مسودة؛ راجع نسخ الاسترداد قبل استعادة أي تعديل سابق.','Latest draft loaded; review recovery copies before restoring older work.'))}catch(e){msg(e.message,true)}finally{busy=false;sync()}}
  const online=()=>{if(dirty&&!autoHold){saveLabel=t('عاد الاتصال — بانتظار الحفظ','Online — waiting to save');scheduleAuto(500);sync()}},offline=()=>{clearTimeout(autoTimer);if(dirty){const ok=checkpoint();saveLabel=ok?t('دون اتصال — محفوظ محليًا','Offline — saved locally'):t('دون اتصال — تعذر النسخ المحلي','Offline — local backup failed');sync()}},onHide=()=>{if(dirty)checkpoint()};
  window.addEventListener('online',online);window.addEventListener('offline',offline);window.addEventListener('pagehide',onHide);
  function send(){if(!ready||!data||closed)return;const c=previewVersion==='original'?null:previewVersion==='published'?server.published:data;if(c&&C.check(c,o.lang))return;frame.contentWindow.postMessage({type:'finjan-article-draft',token,data:c,draft:previewVersion==='draft'},location.origin)}
@@ -88,11 +109,54 @@ function mount(o){const C=window.FinjanArticleCatalog,A=window.FinjanAuth,t=(a,b
  const snap=structuredClone(data),error=C.check(snap,o.lang);if(error){saveLabel=t('الحفظ ينتظر اكتمال البيانات','Save waiting for valid fields');sync();if(!automatic)throw Error(error);return false}
  const prior=structuredClone(server.draft),revision=server.revision;busy=true;saveLabel=t('جارٍ حفظ المسودة…','Saving draft…');sync();
  saving=(async()=>{try{const result=await rpc('finjan_article_catalog_save',{p_data:snap,p_revision:revision});if(!same(result?.draft,snap))throw Error(t('الخادم لم يؤكد حفظ المسودة كاملة.','Server did not confirm the entire draft.'));server=result;dirty=!same(snap,data);autoRetry=0;if(dirty)checkpoint();else clearCheckpoint();storeHistory(prior,snap,server.revision);saveLabel=dirty?t('حُفظت نسخة — توجد تعديلات أحدث','Saved snapshot — newer edits remain'):t('تم الحفظ على الخادم','Saved to server');msg(saveLabel);send();return !dirty}catch(e){if(/revision conflict|تعارض/i.test(e.message)){autoHold=true;saveLabel=t('تعارض إصدارات — توقف الحفظ التلقائي','Revision conflict — auto-save paused');const ok=checkpoint();msg(saveLabel+(ok?t('؛ محفوظة محليًا.','; local recovery saved.'):t('؛ نزّل نسخة احتياطية.','; download a backup.')),true)}else{saveLabel=t('تعذر الحفظ على الخادم','Server save failed');checkpoint();msg(saveLabel+': '+e.message,true);autoRetry=Math.min(autoRetry+1,4)}throw e}finally{busy=false;saving=null;sync();if(dirty&&!autoHold)scheduleAuto(autoRetry?Math.min(30000,5000*autoRetry):2500)}})();return saving}
- async function review(){if(!data)return;try{if(saving)await saving;if(busy)return;if(dirty||server.draft===null)await save();if(dirty)throw Error(t('توجد تغييرات غير محفوظة','Unsaved changes'));const dlg=E('dialog','ml-dialog');dlg.append(E('h2','',t('مراجعة النشر','Publication review')),E('p','muted',t('النشر يعتمد جميع المقالات الجاهزة وإعدادات التصميم. المسودات والمؤرشف لا تظهر للجمهور. النماذج تظهر إذا كان خيار إظهارها مفعّلًا.','Publication applies all ready articles and page settings. Drafts and archived items remain private. Samples remain visible when enabled.')));const visible=data.records.filter(r=>(r.status==='published'||r.status==='sample'&&data.settings.showSamples)&&(r.home||r.hero||r.library));if(!visible.length)dlg.append(E('p','status error',t('تنبيه: لا توجد مقالات ظاهرة في هذه النسخة؛ نشرها قد يجعل الرئيسية وصفحة المقالات فارغتين. ألغِ النشر وفعّل النماذج أو جهّز مقالًا للنشر.','Warning: this release contains no visible articles. Publishing may empty the homepage and article listing. Cancel and enable samples or mark an article ready.')));const prior=server.published?.records||[],changed=data.records.filter(r=>!same(prior.find(x=>x.id===r.id),r));for(const r of changed)dlg.append(E('p','',title(r)+' · '+labels[r.status]));dlg.append(E('p','muted',!same(server.published?.settings,data.settings)?t('تغييرات في التصميم والإعدادات.','Page settings changed.'):t('إعدادات التصميم دون تغيير.','Page settings unchanged.')));dlg.append(B(t('إلغاء','Cancel'),()=>dlg.close()),B(t('نشر جميع التعديلات الجاهزة','Publish all ready changes'),async()=>{if(busy||dirty)return;busy=true;sync();try{server=await rpc('finjan_article_catalog_publish',{p_revision:server.revision});if(!same(server.published,server.draft))throw Error(t('الخادم لم يؤكد نشر المسودة.','Server did not confirm publication.'));o.onPublished?.(server.published);dlg.close();msg(t('تم النشر على الخادم.','Published on server.'));send()}catch(e){msg(e.message,true);dlg.close()}finally{busy=false;sync()}},'primary'));document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove());dlg.showModal()}catch(e){msg(e.message,true)}}
+ async function review(){
+ if(!data||reviewOpen)return;
+ reviewOpen=true;let dlg;
+ try{
+  if(saving)await saving;if(busy){reviewOpen=false;return}
+  if(dirty||server.draft===null)await save();
+  if(dirty)throw Error(t('توجد تغييرات غير محفوظة','Unsaved changes'));
+  const snapshot=structuredClone(server.draft),revision=server.revision,original=C.seed();
+  const prior=server.published??original;
+  const summary=ReleaseReview.compare(prior,snapshot,original);
+  dlg=E('dialog','ml-dialog release-review');activeReviewDialog=dlg;
+  dlg.append(E('h2','',t('مراجعة النشر','Publication review')),E('p','muted',t('النشر يعتمد المسودة المحفوظة بالكامل؛ المسودات والمؤرشف لا تظهر للجمهور. راجع العناصر المؤهلة للعرض (قبل تطبيق فلاتر الصفحة وترتيبها).','Publish the entire saved draft. Drafts and archived articles remain private. Review eligible items before page filters and ordering.')));
+  const stats=E('div','release-stats');
+  const names={home:t('الرئيسية','Homepage'),hero:t('الواجهة المميزة','Featured'),library:t('صفحة المقالات','Article listing')};
+  for(const row of summary.changes){const card=E('div','release-stat');card.append(E('strong','',names[row.key]),E('div','release-number',row.before+' → '+row.after),E('small','muted',t('قبل النشر ← بعد النشر','Before → after')));stats.append(card)}
+  dlg.append(stats);
+  const risks=E('div','release-risks');if(summary.hidden.length){risks.append(E('h3','',t('مقالات لن تكون متاحة للجمهور','Articles no longer public')));for(const r of summary.hidden)risks.append(E('p','',title(r)))}
+  for(const row of summary.changes){if(!row.removed.length)continue;const details=E('details','');details.append(E('summary','',names[row.key]+' · '+t('عناصر ستُزال: ','Removed items: ')+row.removed.length));for(const r of row.removed)details.append(E('p','',title(r)));risks.append(details)}
+  if(summary.risk){const warn=E('p','status error',t('تنبيه: قد يؤدي هذا الإصدار إلى إخفاء مواد موجودة أو ترك قسم فارغًا. لا تعتمد النشر إلا إذا كان ذلك مقصودًا.','Warning: this release may hide existing content or leave a section empty. Publish only if intentional.'));dlg.append(warn,risks)}
+  const changed=snapshot.records.filter(r=>!same(prior.records.find(x=>x.id===r.id),r));
+  const changes=E('details','release-changes');changes.append(E('summary','',t('المقالات المعدلة: ','Changed articles: ')+changed.length));for(const r of changed)changes.append(E('p','',title(r)+' · '+labels[r.status]));dlg.append(changes,E('p','muted',!same(prior.settings,snapshot.settings)?t('تغييرات في التصميم والإعدادات.','Page settings changed.'):t('إعدادات التصميم دون تغيير.','Page settings unchanged.')));
+  const ack=E('input');ack.type='checkbox';
+  const publish=B(t('نشر جميع التعديلات الجاهزة','Publish all ready changes'),async()=>{
+   if(busy||dirty||summary.risk&&!ack.checked)return;
+   if(server.revision!==revision||!same(server.draft,snapshot)){msg(t('تغيرت المسودة؛ افتح مراجعة النشر مرة أخرى.','Draft changed; reopen publication review.'),true);dlg.close();return}
+   busy=true;publish.disabled=true;sync();
+   try{
+    const result=await rpc('finjan_article_catalog_publish',{p_revision:revision});
+    if(!same(result?.published,snapshot)||result.published_revision!==revision)throw Error(t('الخادم لم يؤكد نشر النسخة التي راجعتها.','Server did not confirm the reviewed release.'));
+    server=result;dlg.close();send();
+    try{o.onPublished?.(server.published)}catch{}
+    try{
+     const publicVersion=await rpc('finjan_article_catalog_public');
+     if(!same(publicVersion,ReleaseReview.publicData(snapshot)))throw Error(t('النسخة العامة لم تطابق الإصدار.','The public catalog does not match the release.'));
+     msg(t('تم النشر والتحقق من النسخة العامة على الخادم.','Published and verified against the server public catalog.'));
+    }catch(e){msg(t('تم اعتماد النشر؛ تعذر تأكيد النسخة العامة: ','Publication saved; public verification unavailable: ')+e.message,true)}
+   }catch(e){msg(e.message,true);dlg.close()}
+   finally{busy=false;sync()}
+  },'primary');
+  if(summary.risk){const label=E('label','release-ack');label.append(ack,E('span','',t('راجعت المواد التي ستختفي وأوافق على النشر.','I reviewed the hidden content and approve this release.')));publish.disabled=true;ack.onchange=()=>publish.disabled=!ack.checked;dlg.append(label)}
+  const action=E('div','release-actions');action.append(B(t('إلغاء','Cancel'),()=>dlg.close()),publish);dlg.append(action);
+  document.body.append(dlg);dlg.addEventListener('close',()=>{reviewOpen=false;activeReviewDialog=null;dlg.remove()});dlg.showModal();
+ }catch(e){reviewOpen=false;activeReviewDialog=null;dlg?.remove();msg(e.message,true)}
+ }
  async function history(){if(busy||!server)return;try{const rows=await rpc('finjan_article_catalog_versions_list');const dlg=E('dialog','ml-dialog');dlg.append(E('h2','',t('الإصدارات السابقة','Previous versions')),B(t('إغلاق','Close'),()=>dlg.close()));for(const v of rows){const row=E('div','vcm-ref');row.append(E('span','',v.revision+' · '+new Date(v.created_at).toLocaleString()),B(t('استعادة للمسودة','Restore to draft'),async()=>{if(busy||autoHold)return;if(dirty&&!checkpoint()){msg(t('تعذر حفظ نسخة استرداد؛ نزّل نسخة قبل الاستعادة.','Recovery failed; download a backup before restoring.'),true);return}if(!confirm(t('استبدال المسودة بالنسخة السابقة؟ النسخة الحالية غير المحفوظة تبقى محليًا.','Replace draft with previous version? Unsaved changes remain in local recovery.')))return;clearTimeout(autoTimer);busy=true;sync();const beforeRestore=structuredClone(data);try{server=await rpc('finjan_article_catalog_restore',{p_id:v.id,p_revision:server.revision});data=structuredClone(server.draft);storeHistory(beforeRestore,data,server.revision);recoveryKey=recoveryPrefix+crypto.randomUUID();restoredKey=null;selected='';dirty=false;saveLabel=t('تم استعادة المسودة','Draft restored');dlg.close();busy=false;go('library');send();msg(t('تمت الاستعادة إلى المسودة فقط.','Restored to draft only.'))}catch(e){msg(e.message,true);dlg.close()}finally{busy=false;sync();scheduleAuto()}}));dlg.append(row)}if(!rows.length)dlg.append(E('p','muted',t('لا توجد إصدارات سابقة.','No previous versions.')));document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove());dlg.showModal()}catch(e){msg(e.message,true)}}
  const before=e=>{if(dirty){checkpoint();e.preventDefault();e.returnValue=''}};window.addEventListener('beforeunload',before);msg(t('جارٍ الاتصال بمكتبة المقالات…','Loading articles…'));sync();
- (async()=>{try{server=await rpc('finjan_article_catalog_read');data=structuredClone(server.draft??C.seed());draw();msg(t('مكتبة المقالات متصلة.','Article library connected.'));if(localRecovery())msg(t('تتوفر نسخة استرداد محلية. يمكنك فتحها من مكتبة المقالات.','A local recovery copy is available in the article library.'))}catch(e){msg(t('تعذر الاتصال؛ نفّذ ملف SQL الخاص بالمقالات: ','Catalog unavailable; install article SQL: ')+e.message,true)}})();
- return {review,canLeave:()=>!dirty||confirm(t('توجد تعديلات غير محفوظة. هل تريد الخروج؟','Unsaved changes. Leave?')),destroy(){checkpoint();closed=true;clearTimeout(timer);clearTimeout(recoveryTimer);clearTimeout(autoTimer);window.removeEventListener('online',online);window.removeEventListener('offline',offline);window.removeEventListener('pagehide',onHide);picker?.destroy();window.removeEventListener('message',receive);window.removeEventListener('beforeunload',before);root.remove()}}
+ (async()=>{try{server=await rpc('finjan_article_catalog_read');data=structuredClone(server.draft??server.published??C.seed());draw();msg(t('مكتبة المقالات متصلة.','Article library connected.'));if(localRecovery())msg(t('تتوفر نسخة استرداد محلية. يمكنك فتحها من مكتبة المقالات.','A local recovery copy is available in the article library.'))}catch(e){msg(t('تعذر الاتصال؛ نفّذ ملف SQL الخاص بالمقالات: ','Catalog unavailable; install article SQL: ')+e.message,true)}})();
+ return {review,canLeave:()=>!dirty||confirm(t('توجد تعديلات غير محفوظة. هل تريد الخروج؟','Unsaved changes. Leave?')),destroy(){checkpoint();closed=true;activeReviewDialog?.close();clearTimeout(timer);clearTimeout(recoveryTimer);clearTimeout(autoTimer);window.removeEventListener('online',online);window.removeEventListener('offline',offline);window.removeEventListener('pagehide',onHide);picker?.destroy();window.removeEventListener('message',receive);window.removeEventListener('beforeunload',before);root.remove()}}
 }
 window.FinjanArticleEditor={mount};
 })();
