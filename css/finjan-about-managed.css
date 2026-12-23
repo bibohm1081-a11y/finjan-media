@@ -1,0 +1,15 @@
+/* V9.9.8 overrides apply only when editorial data is loaded. The original animation CSS is untouched. */
+#finjan-story.about-managed .stage[hidden],#finjan-story.about-managed .copy [hidden],#finjan-story.about-managed img[hidden]{display:none!important}
+#finjan-story.about-managed .copy h1,#finjan-story.about-managed .copy h2,#finjan-story.about-managed .copy p,#finjan-story.about-managed .kicker{white-space:pre-line;overflow-wrap:anywhere}
+@media(min-width:651px){#finjan-story.about-managed:not(.reduce) .stage[style*="--about-desktop-duration"]{height:var(--about-desktop-duration)}}
+@media(max-width:650px){#finjan-story.about-managed:not(.reduce) .stage[style*="--about-mobile-duration"]{height:var(--about-mobile-duration)}}
+#finjan-story.about-managed.about-no-grain .grain,#finjan-story.about-managed.about-no-nav .chapter-nav,#finjan-story.about-managed.about-no-controls .controls,#finjan-story.about-managed.about-no-progress .progress{display:none!important}
+#finjan-story.about-managed.about-custom-colors{--gold:var(--about-accent)}
+#finjan-story.about-managed.about-custom-colors .paper{color:var(--about-paper-text)}
+#finjan-story.about-managed.about-custom-colors .dark{color:var(--about-dark-text)}
+#finjan-story.about-managed.about-custom-colors .paper .frame{background:radial-gradient(ellipse at 45% 45%,var(--about-paper-top),var(--about-paper-bottom))}
+#finjan-story.about-managed.about-custom-colors .dark .frame{background:radial-gradient(ellipse at 50% 45%,var(--about-dark-top),var(--about-dark-bottom))}
+#finjan-story.about-managed.about-custom-colors .closing .copy h2 span,#finjan-story.about-managed.about-custom-colors .stat strong,#finjan-story.about-managed.about-custom-colors .paper .kicker{color:var(--about-accent)}
+#finjan-story.about-managed.about-custom-colors .progress i{background:var(--about-accent)}
+@media(max-width:650px){#finjan-story.about-managed .roles{max-height:45vh;overflow:auto}#finjan-story.about-managed .stats{max-height:57vh;overflow:auto}}
+@media(max-width:650px){#finjan-story.about-managed:not(.reduce) .copy{max-height:78svh;overflow-y:auto;scrollbar-width:thin}#finjan-story.about-managed:not(.reduce) .opening .copy,#finjan-story.about-managed:not(.reduce) .person .copy,#finjan-story.about-managed:not(.reduce) .career .copy{max-height:68svh}}
