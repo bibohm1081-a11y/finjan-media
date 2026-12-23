@@ -1,9 +1,11 @@
-Finjan Desk V9.8.0 — auto-save, recovery, draft history, image sizing
-Upload files at matching paths, including vendor. Do not remove unrelated files. No SQL migration. This cumulative update assumes the existing V9.7.x database and catalog/rich editor assets.
-- Server auto-save (enabled by default, can switch off) debounced 2.5 seconds after edits. Only valid catalog data is saved via existing revision-checked draft RPC. It NEVER publishes. On failed validation it waits for corrections. Manual save also validates; blank blocks in ready-for-publication records must be filled or removed, not silently deleted.
-- Local recovery checkpoint before saving, 300ms after edits, on exit or disconnect. Per editor session key avoids overwriting other tabs' copies. Local storage limits apply; download a backup if local storage fails.
-- On reconnect, retry if the draft remains dirty. Snapshot saving preserves newer edits. Revision conflicts pause autosave and require review/reload, not automated overwrite. Loading latest server draft keeps a separate local recovery copy when possible. Cross-revision recovery is download/copy only.
-- Local history retains up to five versions per article, 25 total, size limited, on this device only. Restore as independent draft copy, or download. Existing server published-version history remains available separately.
-- Image resizing: drag the small handle on the image or use arrow keys on it. Saves width non-destructively using existing image metadata. Crop/rotation/replace remain available. Full floating positioning and wrapping around images are not implemented.
-- Tests passed: JS syntax, mock RPC autosave, offline/online, concurrent edits, revision conflict, local recovery, local version history, no automatic publish, UI DOM simulation and keyboard image resizing retaining the original URL/caption. Actual logged-in site, pointer dragging and multi-device server integration remain untested.
-- The earlier DOCX/HTML/TXT and print features are retained with their limitations. Local review comments, page settings and history do not sync between devices.
+Finjan V9.8.1 — Full editorial team access
+Requires the existing V9.8.0 website and existing Supabase manager function.
+1. Back up the database and current website files.
+2. Run the whole sql/finjan-v9.8.1-team.sql file once in the SQL Editor (database administrator). Do not highlight or run only some lines.
+   The result should have owner_configured, team_private, guest_grant_blocked = true.
+   If any error appears, STOP and send it; the migration is transactional.
+3. Upload only editorial.html, js/finjan-studio.js and css/finjan-studio.css to the corresponding paths; keep all other website files, including V9.8.0.
+4. Log in as bibohm1081@gmail.com. Open Accounts & permissions. Enter the exact email of an existing, verified account; approve full edit/publish access.
+5. Sign in on a separate browser as the newly granted account, verify the editorial link and each connected module; revoke it from the owner account and check that it can no longer edit or publish.
+The owner is bound to the verified account UUID, not a client email. Only the owner can grant or revoke. No passwords or public account directory. Existing pre-migration managers retain their previous permissions; these are listed but not managed by this update. New members use the same central manager check and the same connected modules. Units that were still planned remain planned. Any old service with an independent permission mechanism must be verified separately. Revocation takes effect on subsequent server permission checks, not retroactive removal of already displayed data.
+Tests: JavaScript syntax; mock RPC and DOM owner add/revoke, editor normal modules, visitor denied; SQL delimiter and migration structure check. Live SQL execution and real-account end-to-end testing are not available here. The preflight checks for the existing UUID manager column and owner account; no migration should be forced if it fails.
