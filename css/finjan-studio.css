@@ -161,3 +161,47 @@
 .faw-workspace .faw-paper{position:relative}
 .faw-workspace .faw-paper::before{content:"";position:absolute;inset:var(--doc-top) var(--doc-right) var(--doc-bottom) var(--doc-left);border:1px dashed #aebbc366;pointer-events:none}
 .faw-reading .faw-paper::before{display:none}.faw-workspace button:disabled,.faw-workspace select:disabled,.faw-workspace input:disabled{opacity:.5;cursor:not-allowed}
+
+/* V9.7.4 | focused document authoring and grouped editing controls */
+.faw-workspace .faw-ribbon{min-height:0}
+.faw-workspace .faw-tools{padding:8px 12px;gap:6px 0;align-items:stretch}
+.faw-tool-group{display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:4px 11px;border-inline-end:1px solid #3a4b57;max-width:100%;min-width:0}
+.faw-tool-group:last-child{border-inline-end:0}.faw-tool-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.faw-tool-label{text-align:center;font-size:10px;color:#aebdc8;white-space:nowrap}
+.faw-workspace .faw-tool-line button,.faw-workspace .faw-tool-line select{min-height:29px;padding:5px 8px;font-size:12px}
+.faw-font-size{width:55px;box-sizing:border-box;background:#111e29;border:1px solid #455866;color:#f0f4f7;border-radius:5px;padding:5px;font-size:12px}
+.faw-workspace .faw-top{padding:8px 12px;min-height:46px}
+.faw-workspace .faw-menu button{min-height:38px;padding:8px 13px}
+.faw-workspace-body{max-height:76vh;min-height:560px}.faw-workspace .faw-canvas{padding:18px 14px 26px}
+.faw-wide .faw-ruler-h,.faw-wide .faw-ruler-v{display:none}
+.faw-wide .faw-sheet{width:100%;max-width:1100px;margin:0 auto}
+.faw-wide .faw-sheet-area{display:block}
+.faw-wide .faw-paper{width:100%;min-height:72vh;padding:clamp(19px,3vw,45px) clamp(18px,5vw,65px);font-size:var(--wide-font,18px);line-height:1.9}
+.faw-wide .faw-paper::before{display:none}
+.faw-wide .faw-text{font-size:var(--wide-font,18px);line-height:1.9}
+.faw-wide .faw-heading{font-size:var(--wide-heading,26px);line-height:1.5}
+.faw-workspace .faw-text{color:#27323b;overflow-wrap:anywhere}
+.faw-workspace .faw-row{padding-block-end:12px}
+.faw-workspace .faw-row:focus-within{background:#edf2f4}
+.faw-table-card{margin:10px 0;border:1px solid #b5c2cc;border-radius:6px;padding:7px;background:#f4f7f8}
+.faw-table-scroll{overflow:auto}.faw-inline-table{width:100%;border-collapse:collapse;table-layout:auto;direction:inherit}
+.faw-inline-table th,.faw-inline-table td{border:1px solid #a8bac5;padding:0;min-width:75px;background:#ffffff}
+.faw-inline-table th{background:#e1e9ef}
+.faw-inline-table input{display:block;width:100%;min-width:70px;padding:9px 7px;box-sizing:border-box;border:none;outline:0;background:transparent;color:#25343e;font:inherit;font-size:14px;direction:inherit}
+.faw-inline-table input:focus{outline:2px solid #b39462;outline-offset:-2px}
+.faw-table-commands,.faw-image-controls{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0 8px}
+.faw-workspace .faw-table-commands button,.faw-workspace .faw-image-controls button{background:#e5edf0;border-color:#bfccd2;color:#334754;font-size:11px;padding:5px 7px;min-height:26px}
+.faw-inline-image{margin:10px auto;width:min(100%,480px);text-align:center}
+.faw-inline-image.faw-image-wide{width:100%}
+.faw-inline-image img{display:block;width:100%;max-height:560px;object-fit:contain;margin:0 auto;border-radius:4px}
+.faw-image-caption{width:100%;box-sizing:border-box;margin-top:6px;padding:8px;color:#4d606c;border:1px solid #d1dbe0;border-radius:5px;background:#f4f6f7;text-align:center;font:inherit;font-size:13px}
+.faw-image-controls{justify-content:center}
+.faw-table-dialog{border:1px solid #4c5d69;border-radius:12px;background:#192b37;color:#eaf0f3;padding:20px;text-align:center;max-width:94vw}
+.faw-table-dialog::backdrop{background:#101820b8}
+.faw-table-picker{display:grid;grid-template-columns:repeat(9,26px);gap:4px;justify-content:center;margin:12px}
+.faw-table-picker button{width:26px;height:26px;border:1px solid #62717c;border-radius:3px;background:#253845;cursor:pointer;padding:0}
+.faw-table-picker button.faw-grid-on{background:#b99664;border-color:#e5c28e}
+.faw-table-dialog>button{padding:8px 15px;margin:3px;border:1px solid #69808d;border-radius:6px;background:#273d4b;color:#f0f3f6}
+.faw-table-dialog>button.primary{background:#bb9561;color:#17212a}
+[data-theme="light"] .faw-tool-group{border-color:#b3c0c9}[data-theme="light"] .faw-tool-label{color:#4e6675}[data-theme="light"] .faw-font-size{background:#fff;color:#24333d;border-color:#bfccd4}
+@media(max-width:800px){.faw-workspace-body{min-height:430px;max-height:65vh}.faw-workspace .faw-canvas{padding:8px}.faw-wide .faw-paper{padding:16px 14px}.faw-tool-group{padding:4px 7px}}
