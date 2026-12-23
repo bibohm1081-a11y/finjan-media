@@ -1,7 +1,8 @@
-Finjan Desk V9.7.7 — document layout and page navigation
-Upload the files in their matching directories on the existing Finjan site.
-No SQL changes. Use with the previous V9.7.x article catalog and rich editor.
-This cumulative patch includes V9.7.5 element and article reader assets and V9.7.6 desktop design.
-New: draggable margin handles, keyboard arrows on margin handles, three margin presets, manual page breaks before the selected block, header and footer text, start page numbering, page navigation, current page in status bar, fit page, and full-width view.
-All page layout settings are device-local, not saved into the published article. Manual breaks use local content anchors and may require reapplying after external article edits or undoing changes. Pagination keeps blocks intact; long blocks can exceed a page (dashed outline). Continuous line-level pagination, printing/export and collaborative review are not part of this update.
-JavaScript syntax and DOM simulation tests passed. Verify in a logged-in browser with a draft article before publishing.
+Finjan Desk V9.7.8 — Editorial Review
+Upload files to their matching paths on the existing site. Do not delete other site files.
+Cumulative patch includes V9.7.5 reader/element assets, V9.7.6 desktop UI and V9.7.7 page layout.
+No SQL changes. Requires previous article catalog, editor and rich-text helpers as already installed.
+New in Review: local comments (add, reply, edit, resolve, reopen, delete, navigate), rule-based proof suggestions with before/after and individual approval/ignore, exact repetition indicators, editorial cues for long paragraphs/statistics/attributions, and text comparison against previous undo state or opening/last successful save.
+Comments are per device, account, article and language; not shared or published. Local annotations may need reattachment after article edits. Comparison is text-only, not full collaborative track changes. Proofing is limited to whitespace, punctuation spacing and repeated words; the browser's spelling feature remains available. No external AI or fact-check service is used. The source cues identify review needs, not factual verification.
+Page layout still uses whole blocks, not line-level pagination.
+Syntax and simulated DOM tests passed, including comment persistence, Arabic correction and unchanged English content. Browser integration and live Supabase tests are still outstanding.
